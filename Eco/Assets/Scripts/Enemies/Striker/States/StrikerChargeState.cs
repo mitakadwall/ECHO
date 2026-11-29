@@ -23,13 +23,19 @@ namespace Eco.Enemies.Striker.States
             striker.SetChargingAnimation(true);
             striker.SetBladeTelegraph(0.15f);
 
-            if (striker.IsOnNavMeshReady())
-            {
-                striker.Agent.updateRotation = true;
-                striker.Agent.speed = striker.ChargeSpeed;
-                striker.Agent.stoppingDistance = Mathf.Max(0.4f, striker.AttackRange * 0.72f);
-                striker.Agent.isStopped = false;
-            }
+            ApplyChargeAgentSettings();
+        }
+
+        private void ApplyChargeAgentSettings()
+        {
+            if (!striker.IsOnNavMeshReady()) return;
+
+            striker.Agent.updateRotation = true;
+            striker.Agent.autoBraking = false;
+            striker.Agent.speed = striker.ChargeSpeed;
+            striker.Agent.acceleration = striker.ChargeAcceleration;
+            striker.Agent.stoppingDistance = Mathf.Max(0.4f, striker.AttackRange * 0.55f);
+            striker.Agent.isStopped = false;
         }
 
         public void Tick(float deltaTime)
@@ -65,14 +71,24 @@ namespace Eco.Enemies.Striker.States
                 return;
             }
 
-            if (striker.IsOnNavMeshReady() && Time.time >= nextRepathTime)
+            if (striker.IsOnNavMeshReady())
             {
-                nextRepathTime = Time.time + 0.15f;
-                Vector3 dest = hasLOS
-                    ? striker.Vision.PlayerTransform.position
-                    : striker.Vision.LastKnownPlayerPosition;
-                striker.Agent.isStopped = false;
-                striker.Agent.SetDestination(dest);
+                if (!Mathf.Approximately(striker.Agent.speed, striker.ChargeSpeed) ||
+                    !Mathf.Approximately(striker.Agent.acceleration, striker.ChargeAcceleration) ||
+                    striker.Agent.autoBraking)
+                {
+                    ApplyChargeAgentSettings();
+                }
+
+                if (Time.time >= nextRepathTime)
+                {
+                    nextRepathTime = Time.time + 0.08f;
+                    Vector3 dest = hasLOS
+                        ? striker.Vision.PlayerTransform.position
+                        : striker.Vision.LastKnownPlayerPosition;
+                    striker.Agent.isStopped = false;
+                    striker.Agent.SetDestination(dest);
+                }
             }
         }
 

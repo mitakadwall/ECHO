@@ -80,7 +80,7 @@ namespace Eco.Enemies.Watcher
         private bool isInitialized;
 
         // Public accessors for states and editor/debug inspection
-        public string EnemyId => enemyId;
+        public string EnemyId => GetPersistenceId();
         public NavMeshAgent Agent => agent;
         public EnemyHealth Health => health;
         public EnemyVisionSensor Vision => vision;
@@ -183,7 +183,7 @@ namespace Eco.Enemies.Watcher
                 EcoSaveManager.Instance.OnGameLoaded -= HandleGameLoaded;
                 EcoSaveManager.Instance.OnGameLoaded += HandleGameLoaded;
 
-                if (EcoSaveManager.Instance.IsEnemyDefeated(enemyId))
+                if (EcoSaveManager.Instance.IsEnemyDefeated(GetPersistenceId()))
                 {
                     ApplyAlreadyDefeatedState();
                     return;
@@ -406,9 +406,10 @@ namespace Eco.Enemies.Watcher
 
         private void HandleDied()
         {
-            if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(enemyId))
+            string persistenceId = GetPersistenceId();
+            if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(persistenceId))
             {
-                EcoSaveManager.Instance.MarkEnemyDefeated(enemyId);
+                EcoSaveManager.Instance.MarkEnemyDefeated(persistenceId);
             }
 
             ChangeState(deadState);
@@ -416,10 +417,19 @@ namespace Eco.Enemies.Watcher
 
         private void HandleGameLoaded(EcoSaveData data)
         {
-            if (EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsEnemyDefeated(enemyId))
+            if (EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsEnemyDefeated(GetPersistenceId()))
             {
                 ApplyAlreadyDefeatedState();
             }
+        }
+
+        private string GetPersistenceId()
+        {
+            if (string.IsNullOrWhiteSpace(enemyId) || enemyId == "unit04_watcher_prefab")
+            {
+                return gameObject.name.Trim().ToLowerInvariant();
+            }
+            return enemyId;
         }
 
         private void ApplyAlreadyDefeatedState()

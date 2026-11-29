@@ -29,7 +29,9 @@ namespace Eco.Enemies.Striker.States
             if (striker.IsOnNavMeshReady())
             {
                 striker.Agent.updateRotation = true;
+                striker.Agent.autoBraking = true;
                 striker.Agent.speed = striker.PatrolSpeed;
+                striker.Agent.acceleration = striker.PatrolAcceleration;
                 striker.Agent.stoppingDistance = 0.2f;
                 striker.Agent.isStopped = false;
                 MoveToCurrentWaypoint();

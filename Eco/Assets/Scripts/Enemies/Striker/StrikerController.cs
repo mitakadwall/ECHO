@@ -37,18 +37,23 @@ namespace Eco.Enemies.Striker
         [SerializeField] private float alarmBroadcastRadius = 22f;
 
         [Header("Charge Settings")]
-        [SerializeField] private float chargeSpeed = 5.4f;
+        [SerializeField] private float chargeSpeed = 7.8f;
+        [SerializeField] private float chargeAcceleration = 28f;
+        [SerializeField] private float patrolAcceleration = 16f;
         [SerializeField] private float loseSightDuration = 6.0f;
 
         [Header("Heavy Melee 2-Hit Pin Combo")]
-        [SerializeField] private float firstHitDamage = 10f;
+        [SerializeField] private float firstHitDamage = 15f;
         [SerializeField] private float secondHitDamage = 25f;
         [SerializeField] private float attackRange = 2.65f;
         [SerializeField] private float attackHitRadius = 3.0f;
         [SerializeField] private float attackArcAngle = 125f;
         [SerializeField] private float attackDuration = 2.875f;
-        [SerializeField, Range(0.1f, 0.7f)] private float firstHitNormalizedTime = 0.45f;
-        [SerializeField, Range(0.6f, 0.98f)] private float secondHitNormalizedTime = 0.85f;
+        [SerializeField, Range(0.05f, 0.6f)] private float firstHitNormalizedTime = 0.22f;
+        [SerializeField, Range(0.25f, 0.95f)] private float secondHitNormalizedTime = 0.45f;
+        [SerializeField, Range(0.35f, 1.0f)] private float pinReleaseNormalizedTime = 0.56f;
+        [SerializeField] private float pinHoldDistance = 1.15f;
+        [SerializeField] private float pinPullSpeed = 14f;
         [SerializeField] private float postAttackPause = 0.35f;
         [SerializeField] private float impactStaggerDuration = 0.9f;
 
@@ -85,7 +90,7 @@ namespace Eco.Enemies.Striker
         private PlayerController pinnedPlayer;
 
         // Public accessors
-        public string EnemyId => enemyId;
+        public string EnemyId => GetPersistenceId();
         public NavMeshAgent Agent => agent;
         public EnemyHealth Health => health;
         public EnemyVisionSensor Vision => vision;
@@ -98,6 +103,8 @@ namespace Eco.Enemies.Striker
         public float WaypointReachThreshold => waypointReachThreshold;
 
         public float ChargeSpeed => chargeSpeed;
+        public float ChargeAcceleration => chargeAcceleration;
+        public float PatrolAcceleration => patrolAcceleration;
         public float LoseSightDuration => loseSightDuration;
 
         public float FirstHitDamage => firstHitDamage;
@@ -108,6 +115,7 @@ namespace Eco.Enemies.Striker
         public float AttackDuration => attackDuration;
         public float FirstHitNormalizedTime => firstHitNormalizedTime;
         public float SecondHitNormalizedTime => secondHitNormalizedTime;
+        public float PinReleaseNormalizedTime => pinReleaseNormalizedTime;
         public float PostAttackPause => postAttackPause;
         public bool IsPlayerPinned => pinnedPlayer != null;
 
@@ -187,7 +195,7 @@ namespace Eco.Enemies.Striker
                 EcoSaveManager.Instance.OnGameLoaded -= HandleGameLoaded;
                 EcoSaveManager.Instance.OnGameLoaded += HandleGameLoaded;
 
-                if (EcoSaveManager.Instance.IsEnemyDefeated(enemyId))
+                if (EcoSaveManager.Instance.IsEnemyDefeated(GetPersistenceId()))
                 {
                     ApplyAlreadyDefeatedState();
                     return;
@@ -264,6 +272,13 @@ namespace Eco.Enemies.Striker
             if (animator == null) return;
             animator.ResetTrigger(AttackHash);
             animator.SetTrigger(AttackHash);
+        }
+
+        public void CancelAttackAnimation()
+        {
+            if (animator == null) return;
+            animator.ResetTrigger(AttackHash);
+            animator.CrossFade("Idle", 0.1f, 0);
         }
 
         public void TriggerDeathAnimation()
@@ -365,8 +380,8 @@ namespace Eco.Enemies.Striker
         }
 
         /// <summary>
-        /// First arm strike: deals 10 damage and pins the player in place (blocking movement
-        /// until the animation finishes, the Striker dies, or the Striker is staggered by Impact).
+        /// Left blade (L) strike: deals 15 damage and pins the player close in front of the Striker
+        /// (immobilized until the Right blade finishes, the Striker dies, or the player uses Impact).
         /// </summary>
         public bool ExecuteFirstPinHit()
         {
@@ -397,7 +412,7 @@ namespace Eco.Enemies.Striker
         }
 
         /// <summary>
-        /// Second arm heavy strike near the end of the animation: deals 25 damage (total 35).
+        /// Right blade (R) finishing strike: deals 25 damage (total 40 with the L-blade pin).
         /// </summary>
         public void ExecuteSecondHeavyHit()
         {
@@ -432,8 +447,29 @@ namespace Eco.Enemies.Striker
 
             pinnedPlayer = pc;
             pinnedPlayer.BeginMovementOverride();
+            pinnedPlayer.SetVelocity(Vector3.zero);
+            Debug.Log($"[StrikerController] '{name}' prendeu o jogador junto a si com a lâmina L!");
+        }
+
+        /// <summary>
+        /// Pulls and holds the pinned player close in front of the Striker while immobilized by the L blade.
+        /// Uses CharacterController.Move so walls and floor collisions remain respected.
+        /// </summary>
+        public void UpdatePinnedPlayerPosition(float deltaTime)
+        {
+            if (pinnedPlayer == null) return;
+
+            Vector3 targetPos = transform.position + transform.forward * pinHoldDistance;
+            Vector3 horizontalDelta = targetPos - pinnedPlayer.transform.position;
+            horizontalDelta.y = 0f;
+
+            if (horizontalDelta.sqrMagnitude > 0.0004f)
+            {
+                Vector3 step = Vector3.ClampMagnitude(horizontalDelta, pinPullSpeed * deltaTime);
+                pinnedPlayer.MoveCharacter(step);
+            }
+
             pinnedPlayer.SetVerticalVelocity(0f);
-            Debug.Log($"[StrikerController] '{name}' prendeu o jogador com o primeiro golpe!");
         }
 
         public void ReleasePinnedPlayer()
@@ -492,6 +528,7 @@ namespace Eco.Enemies.Striker
             staggerTimer = impactStaggerDuration;
             ReleasePinnedPlayer();
             attackState?.InterruptAttack();
+            CancelAttackAnimation();
             SetBladeTelegraph(0f);
 
             if (stateMachine != null && stateMachine.CurrentState == patrolState)
@@ -526,9 +563,10 @@ namespace Eco.Enemies.Striker
 
         private void HandleDied()
         {
-            if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(enemyId))
+            string persistenceId = GetPersistenceId();
+            if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(persistenceId))
             {
-                EcoSaveManager.Instance.MarkEnemyDefeated(enemyId);
+                EcoSaveManager.Instance.MarkEnemyDefeated(persistenceId);
             }
 
             ChangeState(deadState);
@@ -536,10 +574,19 @@ namespace Eco.Enemies.Striker
 
         private void HandleGameLoaded(EcoSaveData data)
         {
-            if (EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsEnemyDefeated(enemyId))
+            if (EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsEnemyDefeated(GetPersistenceId()))
             {
                 ApplyAlreadyDefeatedState();
             }
+        }
+
+        private string GetPersistenceId()
+        {
+            if (string.IsNullOrWhiteSpace(enemyId) || enemyId == "unit09_striker_prefab")
+            {
+                return gameObject.name.Trim().ToLowerInvariant();
+            }
+            return enemyId;
         }
 
         private void ApplyAlreadyDefeatedState()

@@ -54,6 +54,7 @@ namespace Eco.Player
 
         private Vector3 armRestLocalPos;
         private Quaternion armRestLocalRot;
+        private Quaternion weaponRestLocalRot;
         private Vector3 shieldRestLocalPos;
 
         private void Awake()
@@ -66,6 +67,11 @@ namespace Eco.Player
             {
                 armRestLocalPos = activePivot.localPosition;
                 armRestLocalRot = activePivot.localRotation;
+            }
+
+            if (weaponVisual != null)
+            {
+                weaponRestLocalRot = weaponVisual.localRotation;
             }
 
             if (shieldVisual != null)
@@ -298,39 +304,61 @@ namespace Eco.Player
                     float u = Mathf.Clamp01(swingElapsed / swingDuration);
                     Vector3 posOffset;
                     Vector3 rotOffset;
+                    Vector3 weaponFlickRot;
+
+                    // Rotate around a virtual shoulder/elbow anchor behind & below the bottom-right
+                    // camera edge so the cut-off back end of the arm stays pinned off-screen while
+                    // the hand and pipe sweep naturally across the view.
+                    Vector3 shoulderAnchor = armRestLocalPos + new Vector3(0.04f, -0.20f, -0.36f);
+
+                    Vector3 windupPos = new Vector3(0.02f, 0.01f, -0.03f);
+                    Vector3 windupRot = new Vector3(-16f, 10f, -8f);
+                    Vector3 windupWeaponRot = new Vector3(-14f, 0f, -6f);
+
+                    Vector3 strikePos = isImpactSwing
+                        ? new Vector3(0.0f, -0.02f, 0.03f)
+                        : new Vector3(0.0f, -0.01f, 0.02f);
+                    Vector3 strikeRot = isImpactSwing
+                        ? new Vector3(28f, -24f, 12f)
+                        : new Vector3(24f, -26f, 10f);
+                    Vector3 strikeWeaponRot = isImpactSwing
+                        ? new Vector3(30f, -14f, 12f)
+                        : new Vector3(26f, -16f, 10f);
 
                     if (u < 0.22f)
                     {
                         // Phase 1: Wind-up back and up
                         float p = Mathf.SmoothStep(0f, 1f, u / 0.22f);
-                        posOffset = new Vector3(0.10f, 0.08f, -0.07f) * p;
-                        rotOffset = new Vector3(-28f, 22f, -15f) * p;
+                        posOffset = windupPos * p;
+                        rotOffset = windupRot * p;
+                        weaponFlickRot = windupWeaponRot * p;
                     }
                     else if (u < 0.56f)
                     {
-                        // Phase 2: Fast diagonal slash across view
+                        // Phase 2: Fast diagonal slash / impact thrust across view
                         float p = Mathf.SmoothStep(0f, 1f, (u - 0.22f) / 0.34f);
-                        float power = isImpactSwing ? 1.25f : 1.0f;
-                        posOffset = Vector3.Lerp(
-                            new Vector3(0.10f, 0.08f, -0.07f),
-                            new Vector3(-0.34f * power, -0.10f, 0.24f * power),
-                            p);
-                        rotOffset = Vector3.Lerp(
-                            new Vector3(-28f, 22f, -15f),
-                            new Vector3(58f * power, -52f, 28f),
-                            p);
+                        posOffset = Vector3.Lerp(windupPos, strikePos, p);
+                        rotOffset = Vector3.Lerp(windupRot, strikeRot, p);
+                        weaponFlickRot = Vector3.Lerp(windupWeaponRot, strikeWeaponRot, p);
                     }
                     else
                     {
                         // Phase 3: Smooth follow-through back to rest
                         float p = Mathf.SmoothStep(0f, 1f, (u - 0.56f) / 0.44f);
-                        float power = isImpactSwing ? 1.25f : 1.0f;
-                        posOffset = Vector3.Lerp(new Vector3(-0.34f * power, -0.10f, 0.24f * power), Vector3.zero, p);
-                        rotOffset = Vector3.Lerp(new Vector3(58f * power, -52f, 28f), Vector3.zero, p);
+                        posOffset = Vector3.Lerp(strikePos, Vector3.zero, p);
+                        rotOffset = Vector3.Lerp(strikeRot, Vector3.zero, p);
+                        weaponFlickRot = Vector3.Lerp(strikeWeaponRot, Vector3.zero, p);
                     }
 
-                    activePivot.localPosition = armRestLocalPos + posOffset;
-                    activePivot.localRotation = armRestLocalRot * Quaternion.Euler(rotOffset);
+                    Quaternion swingDelta = Quaternion.Euler(rotOffset);
+                    Vector3 armFromShoulder = armRestLocalPos - shoulderAnchor;
+                    activePivot.localPosition = shoulderAnchor + (swingDelta * armFromShoulder) + posOffset;
+                    activePivot.localRotation = swingDelta * armRestLocalRot;
+
+                    if (weaponVisual != null && weaponVisual != activePivot)
+                    {
+                        weaponVisual.localRotation = weaponRestLocalRot * Quaternion.Euler(weaponFlickRot);
+                    }
 
                     if (u >= 1f)
                     {
@@ -344,6 +372,11 @@ namespace Eco.Player
                     Vector3 targetPos = armRestLocalPos + new Vector3(0f, swayY, 0f);
                     activePivot.localPosition = Vector3.Lerp(activePivot.localPosition, targetPos, Time.deltaTime * 12f);
                     activePivot.localRotation = Quaternion.Slerp(activePivot.localRotation, armRestLocalRot, Time.deltaTime * 12f);
+
+                    if (weaponVisual != null && weaponVisual != activePivot)
+                    {
+                        weaponVisual.localRotation = Quaternion.Slerp(weaponVisual.localRotation, weaponRestLocalRot, Time.deltaTime * 12f);
+                    }
                 }
             }
 

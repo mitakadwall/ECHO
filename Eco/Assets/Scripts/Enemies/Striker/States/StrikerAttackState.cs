@@ -4,10 +4,10 @@ using Eco.Enemies.FSM;
 namespace Eco.Enemies.Striker.States
 {
     /// <summary>
-    /// 2-hit heavy combo synced to the full attack animation (~2.875s):
-    /// 1) First arm strikes mid-animation for 10 damage and pins the player in place.
-    /// 2) Second arm delivers the heavy 25-damage blow near the end of the animation,
-    ///    releasing the player when the animation finishes (or immediately on Striker death/Impact).
+    /// 2-hit heavy combo synced to the updated attack animation (2.875s / 70 frames @ 24fps):
+    /// 1) Left blade (L) strikes at ~22% (frame 15) for 15 damage and pins the player close in front of the Striker.
+    /// 2) Right blade (R) delivers the 25-damage finisher at ~45% (frame 31).
+    /// 3) Player is released at ~56% (when the blades retract), or immediately on Impact / Striker death.
     /// </summary>
     public class StrikerAttackState : IEnemyState
     {
@@ -52,8 +52,15 @@ namespace Eco.Enemies.Striker.States
             float duration = Mathf.Max(0.5f, striker.AttackDuration);
             float firstHitTime = duration * striker.FirstHitNormalizedTime;
             float secondHitTime = duration * striker.SecondHitNormalizedTime;
+            float releaseTime = Mathf.Max(secondHitTime + 0.05f, duration * striker.PinReleaseNormalizedTime);
 
-            // Rotate smoothly toward player before the first arm lands
+            // Keep pinned player pulled and immobilized right in front of the Striker's L blade
+            if (striker.IsPlayerPinned)
+            {
+                striker.UpdatePinnedPlayerPosition(deltaTime);
+            }
+
+            // Rotate smoothly toward player before the Left blade (L) pins
             if (!firstHitDone)
             {
                 if (striker.Vision.PlayerTransform != null)
@@ -72,10 +79,11 @@ namespace Eco.Enemies.Striker.States
                 return;
             }
 
-            // Second arm heavy blow near the end of the animation
+            // Right blade (R) finishing blow while L blade holds the player
             if (!secondHitDone)
             {
-                if (striker.Vision.PlayerTransform != null)
+                // Only keep rotating if the first hit did not pin the player (e.g. blocked or missed)
+                if (!striker.IsPlayerPinned && striker.Vision.PlayerTransform != null)
                 {
                     striker.RotateTowards(striker.Vision.PlayerTransform.position, deltaTime);
                 }
@@ -92,8 +100,8 @@ namespace Eco.Enemies.Striker.States
                 return;
             }
 
-            // Release player as soon as the attack animation finishes
-            if (elapsed >= duration)
+            // Release player once the blades begin retracting after the R-blade finisher
+            if (elapsed >= releaseTime)
             {
                 striker.ReleasePinnedPlayer();
             }

@@ -130,7 +130,8 @@ namespace Eco.Cutscene
             }
 
             // Skip automatically if the player clicked "CONTINUAR REGISTRO" in MainMenu
-            bool isContinuingSave = EcoSaveManager.PendingLoadOnNextGameplay;
+            bool isContinuingSave = EcoSaveManager.PendingLoadOnNextGameplay ||
+                (EcoSaveManager.Instance != null && EcoSaveManager.Instance.LoadedFromSaveThisSession);
             if (!playOnFreshStart || isContinuingSave)
             {
                 SetDoorUnlockedVisuals(true);

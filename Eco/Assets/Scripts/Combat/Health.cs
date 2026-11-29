@@ -82,5 +82,19 @@ namespace Eco.Combat
                 OnDied?.Invoke();
             }
         }
+
+        /// <summary>
+        /// Applies damage that cannot kill the entity (used in tutorial hazards).
+        /// Clamps remaining health to at least minimumHealth and still fires OnHealthChanged and OnDamaged.
+        /// </summary>
+        public void TakeNonLethalDamage(float amount, float minimumHealth = 10f)
+        {
+            if (amount <= 0f || IsDead) return;
+
+            float floor = Mathf.Clamp(minimumHealth, 1f, maxHealth);
+            currentHealth = Mathf.Max(floor, currentHealth - amount);
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
+            OnDamaged?.Invoke(amount);
+        }
     }
 }

@@ -40,6 +40,7 @@ namespace Eco.Save
         public string SaveFilePath => Path.Combine(Application.persistentDataPath, saveFileName);
         public EcoSaveData LastSaveData => lastLoadedData;
         public bool HasSaveFile => File.Exists(SaveFilePath) || File.Exists(SaveFilePath + ".bak");
+        public bool LoadedFromSaveThisSession { get; private set; }
 
         public event Action<EcoSaveData> OnGameSaved;
         public event Action<EcoSaveData> OnGameLoaded;
@@ -52,16 +53,22 @@ namespace Eco.Save
                 return;
             }
             Instance = this;
+            LoadedFromSaveThisSession = (PendingLoadOnNextGameplay || autoLoadOnStart) && HasSaveFile;
         }
 
         private void Start()
         {
-            bool shouldLoad = PendingLoadOnNextGameplay || autoLoadOnStart;
+            bool shouldLoad = LoadedFromSaveThisSession || PendingLoadOnNextGameplay || autoLoadOnStart;
             PendingLoadOnNextGameplay = false;
 
             if (shouldLoad && HasSaveFile)
             {
+                LoadedFromSaveThisSession = true;
                 LoadAndApply();
+            }
+            else
+            {
+                LoadedFromSaveThisSession = false;
             }
         }
 

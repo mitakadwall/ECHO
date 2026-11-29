@@ -2763,6 +2763,118 @@ Transform:
   - {fileID: 640995056}
   m_Father: {fileID: 857230939}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &806986120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 806986124}
+  - component: {fileID: 806986123}
+  - component: {fileID: 806986122}
+  - component: {fileID: 806986121}
+  m_Layer: 0
+  m_Name: EcoTestCube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!23 &806986121
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806986120}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &806986122
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806986120}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &806986123
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806986120}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &806986124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806986120}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &808855840
 GameObject:
   m_ObjectHideFlags: 0
@@ -3981,7 +4093,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1172036674}
-  m_Mesh: {fileID: -3528510278673307482, guid: cfdca98492e92fd40b1456177d111699, type: 3}
+  m_Mesh: {fileID: 4300000, guid: b7036ab314eebeb4f95240baabe2a13e, type: 2}
 --- !u!4 &1172036679
 Transform:
   m_ObjectHideFlags: 0
@@ -4362,7 +4474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bb68791fbebbb641b08ab36a64e20c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Eco.Combat.Health
-  maxHealth: 1000
+  maxHealth: 100
 --- !u!114 &1185927381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5829,7 +5941,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1961859746}
-  m_Mesh: {fileID: -3528510278673307482, guid: cfdca98492e92fd40b1456177d111699, type: 3}
+  m_Mesh: {fileID: 4300000, guid: b7036ab314eebeb4f95240baabe2a13e, type: 2}
 --- !u!1 &2063397861
 GameObject:
   m_ObjectHideFlags: 0
@@ -7524,6 +7636,7 @@ GameObject:
   - component: {fileID: 6710815928274724567}
   - component: {fileID: 6761641872823566041}
   - component: {fileID: 8379478185922750760}
+  - component: {fileID: 8379478185922750761}
   m_Layer: 0
   m_Name: bloco M3.002
   m_TagString: Untagged
@@ -8818,6 +8931,7 @@ GameObject:
   - component: {fileID: 9150308881070083588}
   - component: {fileID: 9006119519974346386}
   - component: {fileID: 9150308881070083589}
+  - component: {fileID: 9150308881070083590}
   m_Layer: 0
   m_Name: bloco grande M3
   m_TagString: Untagged
@@ -10089,6 +10203,7 @@ GameObject:
   - component: {fileID: 3744957844994542056}
   - component: {fileID: 1244182682809587252}
   - component: {fileID: 5300952029084924727}
+  - component: {fileID: 5300952029084924728}
   m_Layer: 0
   m_Name: bloco M3.001
   m_TagString: Untagged
@@ -15384,6 +15499,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -477386532374332342, guid: 536a6643a261ba441b2091e3cc44bcc3, type: 3}
+--- !u!114 &5300952029084924728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2348506279771297098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aac99e6f50b84b04cad8f4e883f3f9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eco.Tutorial.TutorialMovingHazardBlock
+  movementMode: 0
+  metalRailRenderer: {fileID: 177147581891029272}
+  respawnReference: {fileID: 7671568219046343072}
+  railMinX: -73.25
+  railMaxX: -65.75
+  railEndMargin: 0.05
+  travelSpeed: 3.6
+  endpointPause: 0.25
+  initialPhase: 0.5
+  metalOverlapMargin: 0.35
+  wallClearance: 0.12
+  damageAmount: 15
+  minTutorialHealth: 10
+  contactMargin: 0.16
+  hitCooldown: 0.6
+  respawnForwardOffset: 1.6
+  respawnHeightY: 1.05
+  respawnYaw: 270
 --- !u!33 &5309872818664644495
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -19623,6 +19768,7 @@ GameObject:
   - component: {fileID: 8728154392459286183}
   - component: {fileID: 5045933277403054021}
   - component: {fileID: 8728154392459286184}
+  - component: {fileID: 8728154392459286185}
   m_Layer: 0
   m_Name: bloco M3
   m_TagString: Untagged
@@ -22484,6 +22630,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3045613357668253681, guid: 536a6643a261ba441b2091e3cc44bcc3, type: 3}
+--- !u!114 &8379478185922750761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671969458251032692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aac99e6f50b84b04cad8f4e883f3f9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eco.Tutorial.TutorialMovingHazardBlock
+  movementMode: 0
+  metalRailRenderer: {fileID: 5402782039920170810}
+  respawnReference: {fileID: 7671568219046343072}
+  railMinX: -73.25
+  railMaxX: -65.75
+  railEndMargin: 0.05
+  travelSpeed: 4
+  endpointPause: 0.25
+  initialPhase: 0.25
+  metalOverlapMargin: 0.35
+  wallClearance: 0.12
+  damageAmount: 15
+  minTutorialHealth: 10
+  contactMargin: 0.16
+  hitCooldown: 0.6
+  respawnForwardOffset: 1.6
+  respawnHeightY: 1.05
+  respawnYaw: 270
 --- !u!4 &8379668454976734793
 Transform:
   m_ObjectHideFlags: 0
@@ -23401,6 +23577,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7778560816654584011, guid: 536a6643a261ba441b2091e3cc44bcc3, type: 3}
+--- !u!114 &8728154392459286185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7141159777335171466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aac99e6f50b84b04cad8f4e883f3f9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eco.Tutorial.TutorialMovingHazardBlock
+  movementMode: 0
+  metalRailRenderer: {fileID: 6169476892822092303}
+  respawnReference: {fileID: 7671568219046343072}
+  railMinX: -73.25
+  railMaxX: -65.75
+  railEndMargin: 0.05
+  travelSpeed: 3.2
+  endpointPause: 0.25
+  initialPhase: 0
+  metalOverlapMargin: 0.35
+  wallClearance: 0.12
+  damageAmount: 15
+  minTutorialHealth: 10
+  contactMargin: 0.16
+  hitCooldown: 0.6
+  respawnForwardOffset: 1.6
+  respawnHeightY: 1.05
+  respawnYaw: 270
 --- !u!1 &8729175944204002894
 GameObject:
   m_ObjectHideFlags: 0
@@ -24772,6 +24978,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8638197973724300930, guid: 536a6643a261ba441b2091e3cc44bcc3, type: 3}
+--- !u!114 &9150308881070083590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601841879148545725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aac99e6f50b84b04cad8f4e883f3f9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eco.Tutorial.TutorialMovingHazardBlock
+  movementMode: 1
+  metalRailRenderer: {fileID: 0}
+  respawnReference: {fileID: 7671568219046343072}
+  railMinX: -73.25
+  railMaxX: -65.75
+  railEndMargin: 0.05
+  travelSpeed: 4.2
+  endpointPause: 0.3
+  initialPhase: 0
+  metalOverlapMargin: 0.35
+  wallClearance: 0.12
+  damageAmount: 15
+  minTutorialHealth: 10
+  contactMargin: 0.16
+  hitCooldown: 0.6
+  respawnForwardOffset: 1.6
+  respawnHeightY: 1.05
+  respawnYaw: 270
 --- !u!4 &9152408584512518628
 Transform:
   m_ObjectHideFlags: 0
@@ -24997,3 +25233,4 @@ SceneRoots:
   - {fileID: 374100986}
   - {fileID: 414954093}
   - {fileID: 1172036679}
+  - {fileID: 806986124}

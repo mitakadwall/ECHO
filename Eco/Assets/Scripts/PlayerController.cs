@@ -238,5 +238,16 @@ namespace Eco.Player
 
             if (wasEnabled) characterController.enabled = true;
         }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (hit.collider == null) return;
+
+            var tutorialHazard = hit.collider.GetComponentInParent<Eco.Tutorial.TutorialMovingHazardBlock>();
+            if (tutorialHazard != null)
+            {
+                tutorialHazard.NotifyPlayerCollision();
+            }
+        }
     }
 }

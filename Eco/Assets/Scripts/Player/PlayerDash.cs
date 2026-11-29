@@ -82,5 +82,16 @@ namespace Eco.Player
             dashTimer = 0f;
             controller.EndMovementOverride();
         }
+
+        /// <summary>
+        /// Immediately cancels an active dash (e.g. when teleporting the player on a tutorial hazard hit).
+        /// </summary>
+        public void CancelDash()
+        {
+            if (IsDashing)
+            {
+                StopDash();
+            }
+        }
     }
 }

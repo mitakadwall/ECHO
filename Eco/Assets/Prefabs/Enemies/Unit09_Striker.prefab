@@ -340,14 +340,22 @@ MonoBehaviour:
   waypointWaitTime: 2.2
   waypointReachThreshold: 0.55
   alarmBroadcastRadius: 22
-  chargeSpeed: 5.4
+  chargeSpeed: 7.8
+  chargeAcceleration: 28
+  patrolAcceleration: 16
   loseSightDuration: 6
-  attackDamage: 35
+  firstHitDamage: 15
+  secondHitDamage: 25
   attackRange: 2.55
   attackHitRadius: 2.9
   attackArcAngle: 120
-  attackWindupTime: 0.55
-  attackRecoveryTime: 0.75
+  attackDuration: 2.875
+  firstHitNormalizedTime: 0.22
+  secondHitNormalizedTime: 0.45
+  pinReleaseNormalizedTime: 0.56
+  pinHoldDistance: 1.15
+  pinPullSpeed: 14
+  postAttackPause: 0.35
   impactStaggerDuration: 0.9
   turnSpeed: 10
   patrolVisorColor: {r: 1, g: 0.65, b: 0.08, a: 1}
