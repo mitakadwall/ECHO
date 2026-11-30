@@ -40,7 +40,11 @@ public class Setor07UnitySetup : AssetPostprocessor
         bool isURP = activeRP != null && activeRP.GetType().Name.Contains("Universal");
         Shader targetShader = isURP ? Shader.Find("Universal Render Pipeline/Lit") : Shader.Find("Standard");
 
-        string[] guids = AssetDatabase.FindAssets("t:Material");
+        string[] searchFolders = AssetDatabase.IsValidFolder("Assets/Art/Complexo/Materials")
+            ? new[] { "Assets/Art/Complexo/Materials" }
+            : new[] { "Assets/Art/Complexo" };
+
+        string[] guids = AssetDatabase.FindAssets("t:Material", searchFolders);
         foreach (string guid in guids)
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -50,7 +54,6 @@ public class Setor07UnitySetup : AssetPostprocessor
             if (targetShader != null && mat.shader != targetShader)
                 mat.shader = targetShader;
 
-            // Default PBR
             ApplyPBR(mat, isURP);
         }
         AssetDatabase.SaveAssets();
@@ -59,6 +62,34 @@ public class Setor07UnitySetup : AssetPostprocessor
     private static void ApplyPBR(Material mat, bool isURP)
     {
         string n = mat.name;
+
+        // 1. Calibrar Metallic e Smoothness (espelhando Materials_NEXUS do Tutorial)
+        float metallic = 0.10f;
+        float smoothness = 0.25f;
+
+        if (n.Contains("Mat_Steel_Dark")) { metallic = 0.85f; smoothness = 0.55f; }
+        else if (n.Contains("Mat_Steel_Mid")) { metallic = 0.80f; smoothness = 0.60f; }
+        else if (n.Contains("Mat_Steel_Rusted")) { metallic = 0.65f; smoothness = 0.30f; }
+        else if (n.Contains("Mat_Catwalk_Grate")) { metallic = 0.80f; smoothness = 0.50f; }
+        else if (n.Contains("Mat_Railing_Hazard")) { metallic = 0.50f; smoothness = 0.55f; }
+        else if (n.Contains("Mat_Crate_Industrial")) { metallic = 0.40f; smoothness = 0.35f; }
+        else if (n.Contains("Mat_Cable_Dark")) { metallic = 0.40f; smoothness = 0.30f; }
+        else if (n.Contains("Mat_Concrete_Wall")) { metallic = 0.10f; smoothness = 0.20f; }
+        else if (n.Contains("Mat_Concrete_Slab")) { metallic = 0.10f; smoothness = 0.15f; }
+        else if (n.Contains("Mat_Concrete_Pillar")) { metallic = 0.20f; smoothness = 0.25f; }
+        else if (n.Contains("Mat_WallRun_Surface")) { metallic = 0.60f; smoothness = 0.65f; }
+        else if (n.Contains("Mat_Glass_Containment")) { metallic = 0.20f; smoothness = 0.85f; }
+        else if (n.Contains("Mat_Breakable_Grate") || n.Contains("Mat_Emit_") || n.Contains("Mat_Puzzle_Circuit_Purple"))
+        {
+            metallic = 0.20f;
+            smoothness = 0.70f;
+        }
+
+        if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", metallic);
+        if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", smoothness);
+        if (mat.HasProperty("_Glossiness")) mat.SetFloat("_Glossiness", smoothness);
+
+        // 2. Emissão HDR
         Color emitColor = Color.black;
         float emitIntensity = 0f;
 
@@ -69,7 +100,7 @@ public class Setor07UnitySetup : AssetPostprocessor
         else if (n.Contains("Mat_Puzzle_Circuit_Purple")) { emitColor = new Color(0.7f, 0.25f, 1.0f); emitIntensity = 3.2f; }
         else if (n.Contains("Mat_Breakable_Grate")) { emitColor = new Color(1.0f, 0.3f, 0.05f); emitIntensity = 1.2f; }
         else if (n.Contains("Mat_WallRun_Surface")) { emitColor = new Color(0.9f, 0.45f, 0.05f); emitIntensity = 1.1f; }
-        else if (n.Contains("Mat_Glass_Containment")) { emitColor = new Color(0.08f, 0.5f, 0.65f); emitIntensity = 1.2f; }
+        else if (n.Contains("Mat_Glass_Containment")) { emitColor = new Color(0.08f, 0.5f, 0.65f); emitIntensity = 0.9f; }
 
         if (emitIntensity > 0f)
         {
@@ -80,22 +111,46 @@ public class Setor07UnitySetup : AssetPostprocessor
                 mat.SetColor("_EmissionColor", hdr);
         }
 
+        // 3. Transparência para vidro de contenção
+        if (n.Contains("Mat_Glass_Containment"))
+        {
+            if (mat.HasProperty("_BaseColor"))
+            {
+                Color c = mat.GetColor("_BaseColor");
+                c.a = 0.35f;
+                mat.SetColor("_BaseColor", c);
+            }
+            if (isURP)
+            {
+                mat.SetFloat("_Surface", 1f); // Transparent
+                mat.SetFloat("_Blend", 0f);   // Alpha
+                mat.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+                mat.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+                mat.SetInt("_ZWrite", 0);
+                mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                mat.SetOverrideTag("RenderType", "Transparent");
+                mat.renderQueue = (int)RenderQueue.Transparent;
+            }
+        }
+
         EditorUtility.SetDirty(mat);
     }
 
     private static void CalibrateSceneLights()
     {
-        Light[] lights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+        Light[] lights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include);
         foreach (Light l in lights)
         {
             if (l.type == LightType.Point && (l.name.StartsWith("P1") || l.name.StartsWith("P2") ||
                 l.name.StartsWith("P3") || l.name.StartsWith("P4") || l.name.StartsWith("P5")))
             {
                 Undo.RecordObject(l, "Calibrate Setor 07 Light");
-                // Converte os 900W do Blender para intensidade e alcance calibrados na Unity
-                l.intensity = 3.8f;
-                l.range = 19.5f;
-                l.shadows = LightShadows.Soft;
+                bool isCenter = l.name.ToLowerInvariant().Contains("meio");
+                // Calibração para espaço Linear em URP numa câmara de 5 andares (42m x 67m x 30m)
+                l.intensity = isCenter ? 28f : 20f;
+                l.range = isCenter ? 28f : 24f;
+                // Apenas as 5 luzes centrais projetam sombra para não estourar o Shadow Atlas 2048x2048
+                l.shadows = isCenter ? LightShadows.Soft : LightShadows.None;
                 EditorUtility.SetDirty(l);
             }
         }
@@ -103,8 +158,13 @@ public class Setor07UnitySetup : AssetPostprocessor
 
     private static void ConfigureDarkAtmosphere()
     {
-        RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.035f, 0.045f, 0.06f);
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = new Color(0.16f, 0.20f, 0.26f);
+        RenderSettings.ambientEquatorColor = new Color(0.11f, 0.13f, 0.17f);
+        RenderSettings.ambientGroundColor = new Color(0.06f, 0.065f, 0.08f);
+        RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
+        RenderSettings.reflectionIntensity = 0.8f;
+
         if (Camera.main != null)
         {
             Camera.main.clearFlags = CameraClearFlags.SolidColor;
