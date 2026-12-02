@@ -165,12 +165,16 @@ namespace Eco.Editor
 
             AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(AnimatorPath);
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            controller.AddParameter("IsAiming", AnimatorControllerParameterType.Bool);
             controller.AddParameter("Alert", AnimatorControllerParameterType.Trigger);
             controller.AddParameter("Die", AnimatorControllerParameterType.Trigger);
 
             AnimationClip idleClip = FindClip("idle");
             AnimationClip patrolClip = FindClip("patrulha");
             AnimationClip alertClip = FindClip("alerta");
+            AnimationClip aimClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(WatcherFolder + "/Watcher_Aim.anim")
+                ?? FindClip("recuo")
+                ?? alertClip;
             AnimationClip deathClip = FindClip("morte");
 
             AnimatorStateMachine sm = controller.layers[0].stateMachine;
@@ -181,6 +185,10 @@ namespace Eco.Editor
 
             AnimatorState patrolState = sm.AddState("Patrol", new Vector3(520, 60, 0));
             patrolState.motion = patrolClip;
+
+            AnimatorState aimState = sm.AddState("Aim", new Vector3(380, 190, 0));
+            aimState.motion = aimClip;
+            aimState.speed = 1f;
 
             AnimatorState alertState = sm.AddState("Alert", new Vector3(240, -80, 0));
             alertState.motion = alertClip;
@@ -198,18 +206,47 @@ namespace Eco.Editor
             patrolToIdle.hasExitTime = false;
             patrolToIdle.duration = 0.15f;
             patrolToIdle.AddCondition(AnimatorConditionMode.Less, 0.08f, "Speed");
+            patrolToIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsAiming");
 
-            // AnyState -> Alert -> Idle
+            // Idle <-> Aim <-> Patrol
+            AnimatorStateTransition idleToAim = idleState.AddTransition(aimState);
+            idleToAim.hasExitTime = false;
+            idleToAim.duration = 0.12f;
+            idleToAim.AddCondition(AnimatorConditionMode.If, 0f, "IsAiming");
+
+            AnimatorStateTransition aimToIdle = aimState.AddTransition(idleState);
+            aimToIdle.hasExitTime = false;
+            aimToIdle.duration = 0.15f;
+            aimToIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsAiming");
+
+            AnimatorStateTransition aimToPatrol = aimState.AddTransition(patrolState);
+            aimToPatrol.hasExitTime = false;
+            aimToPatrol.duration = 0.12f;
+            aimToPatrol.AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
+
+            AnimatorStateTransition patrolToAim = patrolState.AddTransition(aimState);
+            patrolToAim.hasExitTime = false;
+            patrolToAim.duration = 0.12f;
+            patrolToAim.AddCondition(AnimatorConditionMode.Less, 0.08f, "Speed");
+            patrolToAim.AddCondition(AnimatorConditionMode.If, 0f, "IsAiming");
+
+            // AnyState -> Alert -> Aim / Idle
             AnimatorStateTransition anyToAlert = sm.AddAnyStateTransition(alertState);
             anyToAlert.hasExitTime = false;
             anyToAlert.canTransitionToSelf = false;
             anyToAlert.duration = 0.08f;
             anyToAlert.AddCondition(AnimatorConditionMode.If, 0f, "Alert");
 
+            AnimatorStateTransition alertToAim = alertState.AddTransition(aimState);
+            alertToAim.hasExitTime = false;
+            alertToAim.duration = 0.12f;
+            alertToAim.AddCondition(AnimatorConditionMode.If, 0f, "IsAiming");
+
             AnimatorStateTransition alertToIdle = alertState.AddTransition(idleState);
             alertToIdle.hasExitTime = true;
             alertToIdle.exitTime = 0.92f;
             alertToIdle.duration = 0.12f;
+            alertToIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsAiming");
 
             // AnyState -> Dead (terminal)
             AnimatorStateTransition anyToDead = sm.AddAnyStateTransition(deadState);
@@ -328,15 +365,17 @@ namespace Eco.Editor
             agent.acceleration = 12f;
             agent.stoppingDistance = 0.35f;
 
-            // Find weapon ('arma') and attach MuzzlePoint at its front tip
-            Transform weaponTransform = FindChildByNameContains(model.transform, "arma");
+            // Find animated weapon bone ('Rig_Personagem/root/arma') and attach MuzzlePoint at its front tip
+            Transform weaponBoneTransform = model.transform.Find("Rig_Personagem/root/arma");
+            Transform weaponMeshTransform = FindChildByNameContains(model.transform, "arma");
+            Transform weaponTransform = weaponBoneTransform != null ? weaponBoneTransform : weaponMeshTransform;
             Transform muzzleParent = weaponTransform != null ? weaponTransform : root.transform;
 
             GameObject muzzleGo = new GameObject("MuzzlePoint");
             muzzleGo.transform.SetParent(muzzleParent, false);
+            Renderer weaponRenderer = weaponMeshTransform != null ? weaponMeshTransform.GetComponentInChildren<Renderer>() : null;
             if (weaponTransform != null)
             {
-                Renderer weaponRenderer = weaponTransform.GetComponentInChildren<Renderer>();
                 if (weaponRenderer != null)
                 {
                     // Place muzzle at the furthest forward point of the weapon's world bounds

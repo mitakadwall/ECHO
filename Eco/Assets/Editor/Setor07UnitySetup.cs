@@ -158,17 +158,27 @@ public class Setor07UnitySetup : AssetPostprocessor
 
     private static void ConfigureDarkAtmosphere()
     {
+        Material darkSkybox = AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/Mat_Eco_DarkIndustrial_Skybox.mat");
+        if (darkSkybox != null)
+            RenderSettings.skybox = darkSkybox;
+
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = new Color(0.16f, 0.20f, 0.26f);
-        RenderSettings.ambientEquatorColor = new Color(0.11f, 0.13f, 0.17f);
-        RenderSettings.ambientGroundColor = new Color(0.06f, 0.065f, 0.08f);
+        RenderSettings.ambientSkyColor = new Color(0.40f, 0.46f, 0.56f);
+        RenderSettings.ambientEquatorColor = new Color(0.30f, 0.35f, 0.42f);
+        RenderSettings.ambientGroundColor = new Color(0.20f, 0.22f, 0.26f);
         RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
-        RenderSettings.reflectionIntensity = 0.8f;
+        RenderSettings.reflectionIntensity = 1.0f;
+
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = new Color(0.14f, 0.19f, 0.26f);
+        RenderSettings.fogDensity = 0.0035f;
 
         if (Camera.main != null)
         {
-            Camera.main.clearFlags = CameraClearFlags.SolidColor;
-            Camera.main.backgroundColor = new Color(0.015f, 0.02f, 0.028f);
+            Camera.main.clearFlags = darkSkybox != null ? CameraClearFlags.Skybox : CameraClearFlags.SolidColor;
+            Camera.main.backgroundColor = new Color(0.14f, 0.19f, 0.26f);
+            Camera.main.useOcclusionCulling = true;
         }
     }
 }

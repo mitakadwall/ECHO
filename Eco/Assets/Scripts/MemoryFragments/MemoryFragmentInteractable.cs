@@ -2,6 +2,7 @@ using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Core;
 using Eco.Interaction;
 using Eco.Player;
 using Eco.Save;
@@ -29,6 +30,26 @@ namespace Eco.MemoryFragments
         [SerializeField] private Color activeBlueColor = new Color(0.08f, 0.68f, 1.0f);
         [SerializeField] private Color corruptedAmberColor = new Color(0.65f, 0.28f, 0.08f);
 
+        [Header("Idle Animation")]
+        [SerializeField] private bool enableFloating = true;
+        [SerializeField] private float floatAmplitude = 0.14f;
+        [SerializeField] private float floatFrequency = 1.6f;
+        [SerializeField] private bool enableRotation = true;
+        [SerializeField] private float idleRotationSpeed = 28f;
+        [SerializeField] private float proximityRotationBonus = 32f;
+        [SerializeField] private float settleSpeed = 3.5f;
+
+        [Header("Proximity Light & Glow")]
+        [SerializeField] private bool enableProximityLight = true;
+        [SerializeField] private float proximityMaxDistance = 8.0f;
+        [SerializeField] private float proximityMinDistance = 2.0f;
+        [SerializeField] private float idleLightIntensity = 0.65f;
+        [SerializeField] private float proximityLightIntensity = 2.6f;
+        [SerializeField] private float idleEmissionBase = 1.35f;
+        [SerializeField] private float idleEmissionPulseAmplitude = 0.55f;
+        [SerializeField] private float proximityEmissionBonus = 1.65f;
+        [SerializeField] private float proximitySmoothSpeed = 5.0f;
+
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
@@ -37,6 +58,14 @@ namespace Eco.MemoryFragments
         private int glowMaterialIndex = -1;
         private bool isActivated;
         private bool isPlaying;
+
+        private Vector3 baseWorldPosition;
+        private Quaternion baseWorldRotation;
+        private float phaseOffset;
+        private float accumulatedSpinAngle;
+        private float pulsePhase;
+        private float currentProximityFactor;
+        private Transform playerTransform;
 
         public MemoryFragmentKind FragmentKind => fragmentKind;
         public MemoryFragmentDefinition Definition => definition;
@@ -58,6 +87,12 @@ namespace Eco.MemoryFragments
             meshRenderer = GetComponent<Renderer>();
             propBlock = new MaterialPropertyBlock();
 
+            baseWorldPosition = transform.position;
+            baseWorldRotation = transform.rotation;
+            // Deterministic phase offset from world position so fragments float out of sync naturally
+            phaseOffset = Mathf.Abs(baseWorldPosition.x * 1.37f + baseWorldPosition.y * 0.73f + baseWorldPosition.z * 1.91f) % (Mathf.PI * 2f);
+            pulsePhase = phaseOffset;
+
             if (definition == null || string.IsNullOrEmpty(definition.fragmentId) || definition.dialogue == null || definition.dialogue.Count == 0)
             {
                 definition = MemoryFragmentPresets.Create(fragmentKind);
@@ -68,30 +103,145 @@ namespace Eco.MemoryFragments
 
         private void Start()
         {
-            if (localEffectLight != null) localEffectLight.enabled = false;
+            ResolvePlayerTransform();
 
             if (EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsFragmentCollected(definition.fragmentId))
             {
                 isActivated = true;
+                if (localEffectLight != null) localEffectLight.enabled = false;
                 ApplyPostEventVisualState();
+                return;
             }
+
+            if (localEffectLight != null)
+            {
+                if (enableProximityLight)
+                {
+                    localEffectLight.color = idleCyanColor;
+                    localEffectLight.intensity = idleLightIntensity;
+                    localEffectLight.enabled = true;
+                }
+                else
+                {
+                    localEffectLight.enabled = false;
+                }
+            }
+        }
+
+        private void OnDestroy()
+        {
+            GamePauseManager.ReleasePause(this);
         }
 
         private void Update()
         {
-            if (glowMaterialIndex < 0) return;
-
             if (!isActivated && !isPlaying)
             {
-                // Subtle inviting cyan pulse while undiscovered
-                float pulse = 1.4f + 0.65f * Mathf.Sin(Time.time * 2.8f);
-                ApplyGlow(idleCyanColor, pulse);
+                UpdateProximityFactor();
+                UpdateIdleTransform(currentProximityFactor);
+
+                float pulseSpeed = Mathf.Lerp(2.6f, 4.4f, currentProximityFactor);
+                pulsePhase = (pulsePhase + pulseSpeed * Time.deltaTime) % (Mathf.PI * 2f);
+                float pulseWave = 0.5f + 0.5f * Mathf.Sin(pulsePhase);
+                float emissionIntensity = idleEmissionBase
+                    + idleEmissionPulseAmplitude * pulseWave
+                    + proximityEmissionBonus * currentProximityFactor;
+
+                if (glowMaterialIndex >= 0)
+                {
+                    ApplyGlow(idleCyanColor, emissionIntensity);
+                }
+
+                if (enableProximityLight && localEffectLight != null)
+                {
+                    if (!localEffectLight.enabled) localEffectLight.enabled = true;
+                    localEffectLight.color = idleCyanColor;
+                    float targetIntensity = Mathf.Lerp(idleLightIntensity, proximityLightIntensity, currentProximityFactor);
+                    float lightPulse = 0.90f + 0.10f * pulseWave;
+                    localEffectLight.intensity = targetIntensity * lightPulse;
+                }
             }
-            else if (isActivated && !isPlaying && fragmentKind == MemoryFragmentKind.Frag02_RegistroDeAusencia)
+            else if (isPlaying)
             {
-                // Fragmento 02 returns to dim flickering corrupted state
-                float flicker = Random.value < 0.08f ? 0.15f : 0.45f;
-                ApplyGlow(corruptedAmberColor, flicker);
+                // Keep a steady, heightened levitation while the memory sequence is playing
+                UpdateIdleTransform(1f);
+            }
+            else
+            {
+                // Activated/collected: smoothly settle back to base position and keep light off
+                if (enableFloating)
+                {
+                    transform.position = Vector3.Lerp(transform.position, baseWorldPosition, Time.deltaTime * settleSpeed);
+                }
+
+                if (localEffectLight != null && localEffectLight.enabled)
+                {
+                    localEffectLight.enabled = false;
+                }
+
+                if (glowMaterialIndex >= 0 && fragmentKind == MemoryFragmentKind.Frag02_RegistroDeAusencia)
+                {
+                    // Fragmento 02 returns to dim flickering corrupted state
+                    float flicker = Random.value < 0.08f ? 0.15f : 0.45f;
+                    ApplyGlow(corruptedAmberColor, flicker);
+                }
+            }
+        }
+
+        private void ResolvePlayerTransform()
+        {
+            if (playerTransform != null) return;
+
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+                playerTransform = playerObj.transform;
+                return;
+            }
+
+            PlayerController pc = FindAnyObjectByType<PlayerController>();
+            if (pc != null)
+            {
+                playerTransform = pc.transform;
+            }
+        }
+
+        private void UpdateProximityFactor()
+        {
+            if (playerTransform == null)
+            {
+                ResolvePlayerTransform();
+            }
+
+            float targetProximity = 0f;
+            if (playerTransform != null)
+            {
+                float maxDist = Mathf.Max(proximityMaxDistance, proximityMinDistance + 0.01f);
+                float dist = Vector3.Distance(baseWorldPosition, playerTransform.position);
+                float linear = Mathf.InverseLerp(maxDist, proximityMinDistance, dist);
+                targetProximity = Mathf.SmoothStep(0f, 1f, linear);
+            }
+
+            currentProximityFactor = Mathf.Lerp(currentProximityFactor, targetProximity, Time.deltaTime * proximitySmoothSpeed);
+        }
+
+        private void UpdateIdleTransform(float proximityFactor)
+        {
+            float t = isPlaying ? Time.unscaledTime : Time.time;
+            float dt = isPlaying ? Time.unscaledDeltaTime : Time.deltaTime;
+
+            if (enableFloating)
+            {
+                float bobOffset = Mathf.Sin(t * floatFrequency + phaseOffset) * floatAmplitude;
+                transform.position = baseWorldPosition + Vector3.up * bobOffset;
+            }
+
+            if (enableRotation)
+            {
+                float spinSpeed = idleRotationSpeed + proximityRotationBonus * proximityFactor;
+                accumulatedSpinAngle = (accumulatedSpinAngle + spinSpeed * dt) % 360f;
+                // Rotate around World Y to preserve each fragment's artistic scene tilt
+                transform.rotation = Quaternion.AngleAxis(accumulatedSpinAngle, Vector3.up) * baseWorldRotation;
             }
         }
 
@@ -110,11 +260,7 @@ namespace Eco.MemoryFragments
         {
             isPlaying = true;
             isActivated = true;
-
-            if (EcoSaveManager.Instance != null)
-            {
-                EcoSaveManager.Instance.MarkFragmentCollected(definition.fragmentId);
-            }
+            GamePauseManager.AcquirePause(this);
 
             MemoryFragmentOverlayUI overlay = EnsureOverlay();
             PlayerController pc = interactor.GetComponent<PlayerController>();
@@ -238,10 +384,21 @@ namespace Eco.MemoryFragments
             if (localEffectLight != null) localEffectLight.enabled = false;
             ApplyPostEventVisualState();
 
+            // Count fragment recovery only after the full narrative sequence completes
+            if (EcoSaveManager.Instance != null)
+            {
+                EcoSaveManager.Instance.MarkFragmentCollected(definition.fragmentId);
+            }
+            if (MemoryProtocolManager.Instance != null)
+            {
+                MemoryProtocolManager.Instance.NotifyFragmentRecovered(definition.fragmentId);
+            }
+
             if (pi != null) pi.IsInteractionBlocked = false;
             if (pc != null) pc.SetControlLocked(false);
 
             isPlaying = false;
+            GamePauseManager.ReleasePause(this);
         }
 
         private void ApplyPostEventVisualState()

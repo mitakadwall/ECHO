@@ -4,6 +4,7 @@ using System.IO;
 using UnityEngine;
 using Eco.Combat;
 using Eco.Interaction;
+using Eco.MemoryFragments;
 using Eco.Player;
 using Eco.Puzzle;
 
@@ -198,6 +199,16 @@ namespace Eco.Save
             Pavimento2ColorPuzzleController p2 = FindAnyObjectByType<Pavimento2ColorPuzzleController>();
             if (p2 != null) data.pavimento2PuzzleSolved = p2.IsSolved;
 
+            MemoryProtocolManager protocol = MemoryProtocolManager.Instance != null
+                ? MemoryProtocolManager.Instance
+                : FindAnyObjectByType<MemoryProtocolManager>();
+            if (protocol != null)
+            {
+                data.protocolIntroPlayed = protocol.ProtocolIntroPlayed;
+                data.pavimento2PuzzleIntroPlayed = protocol.Pavimento2PuzzleIntroPlayed;
+                data.unlockedPassageFloors = protocol.GetUnlockedPassageFloorsSnapshot();
+            }
+
             return data;
         }
 
@@ -298,6 +309,42 @@ namespace Eco.Save
             {
                 Pavimento5PuzzleController p5 = FindAnyObjectByType<Pavimento5PuzzleController>();
                 if (p5 != null) p5.RestoreSolvedState();
+            }
+
+            MemoryProtocolManager protocol = MemoryProtocolManager.Instance != null
+                ? MemoryProtocolManager.Instance
+                : FindAnyObjectByType<MemoryProtocolManager>();
+            if (protocol != null)
+            {
+                protocol.ApplySavedState(
+                    data.protocolIntroPlayed,
+                    data.pavimento2PuzzleIntroPlayed,
+                    data.unlockedPassageFloors,
+                    data.collectedFragmentIds);
+            }
+
+            if (data.protocolIntroPlayed)
+            {
+                ProtocolIntroTrigger introTrigger = FindAnyObjectByType<ProtocolIntroTrigger>();
+                if (introTrigger != null) introTrigger.RestorePlayedState(true);
+            }
+
+            if (data.pavimento2PuzzleIntroPlayed)
+            {
+                Pavimento2PuzzleIntroTrigger p2IntroTrigger = FindAnyObjectByType<Pavimento2PuzzleIntroTrigger>();
+                if (p2IntroTrigger != null) p2IntroTrigger.RestorePlayedState(true);
+            }
+
+            if (data.unlockedPassageFloors != null && data.unlockedPassageFloors.Count > 0)
+            {
+                MemoryCheckTrigger[] triggers = FindObjectsByType<MemoryCheckTrigger>(FindObjectsInactive.Include);
+                foreach (MemoryCheckTrigger trigger in triggers)
+                {
+                    if (trigger != null && data.unlockedPassageFloors.Contains(trigger.FloorNumber))
+                    {
+                        trigger.RestoreUnlockedState();
+                    }
+                }
             }
 
             if (data.pavimento2PuzzleSolved)

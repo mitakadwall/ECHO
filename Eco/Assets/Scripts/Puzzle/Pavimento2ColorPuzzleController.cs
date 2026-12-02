@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Eco.MemoryFragments;
 
 namespace Eco.Puzzle
 {
@@ -26,6 +27,8 @@ namespace Eco.Puzzle
         [SerializeField] private int yellowMaterialIndex = 2;
         [SerializeField] private int greenMaterialIndex = 3;
         [SerializeField] private GameObject blockedObject;
+        [Tooltip("Quando ativo, 'bloqueado' só libera após resolver o puzzle E concluir a verificação dos fragmentos do Pavimento 02 (frag P2 e frag 2 P2).")]
+        [SerializeField] private bool requireMemoryProtocolUnlock = true;
 
         [Header("Sequence Settings")]
         [SerializeField] private int sequenceLength = 5;
@@ -98,9 +101,43 @@ namespace Eco.Puzzle
 
         public void RestoreSolvedState()
         {
-            if (isSolved) return;
+            if (isSolved)
+            {
+                TryOpenBlockedPassage();
+                return;
+            }
             hasStarted = true;
             SolvePuzzle();
+        }
+
+        /// <summary>
+        /// Called by Pavimento 02's MemoryCheckTrigger once NEXUS confirms frag P2 and frag 2 P2
+        /// have been recovered. Releases 'bloqueado' automatically if the color puzzle is also solved.
+        /// </summary>
+        public void NotifyMemoryProtocolUnlocked()
+        {
+            TryOpenBlockedPassage();
+        }
+
+        public bool IsPassageOpened => blockedObject == null;
+
+        private void TryOpenBlockedPassage()
+        {
+            if (!isSolved || blockedObject == null) return;
+
+            bool memoryReady = !requireMemoryProtocolUnlock
+                || MemoryProtocolManager.Instance == null
+                || MemoryProtocolManager.Instance.IsPassageUnlocked(2);
+
+            if (!memoryReady)
+            {
+                Debug.Log("[Pavimento2Puzzle] Puzzle resolvido, mas passagem permanece bloqueada até recuperar e verificar frag P2 e frag 2 P2.");
+                return;
+            }
+
+            Destroy(blockedObject);
+            blockedObject = null;
+            Debug.Log("[Pavimento2Puzzle] Puzzle de cores + verificação dos fragmentos concluídos! Objeto 'bloqueado' liberado. Acesso ao Pavimento 1 aberto.");
         }
 
         public void SubmitCylinder(ColorCylinderType chosenColor)
@@ -189,13 +226,7 @@ namespace Eco.Puzzle
             SetCylinderVisual(ColorCylinderType.Yellow, solvedColor, solvedEmissionIntensity);
             SetCylinderVisual(ColorCylinderType.Green, solvedColor, solvedEmissionIntensity);
 
-            if (blockedObject != null)
-            {
-                Destroy(blockedObject);
-                blockedObject = null;
-            }
-
-            Debug.Log("[Pavimento2Puzzle] Puzzle resolvido! Objeto 'bloqueado' destruído. Acesso ao Pavimento 1 liberado.");
+            TryOpenBlockedPassage();
         }
 
         private IEnumerator FlashSequenceRoutine()

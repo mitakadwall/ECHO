@@ -2,8 +2,10 @@ using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
+using Eco.Core;
 using Eco.Interaction;
 using Eco.Player;
+using Eco.VFX;
 
 namespace Eco.Save
 {
@@ -39,9 +41,13 @@ namespace Eco.Save
         [SerializeField] private Color nexusEmissionColor = new Color(0.95f, 0.62f, 0.14f);
         [SerializeField] private float nexusEmissionIntensity = 2.4f;
 
+        [Header("Malfunction Sparks")]
+        [SerializeField, Range(0f, 1f)] private float postSyncSparkIntensity = 0.42f;
+
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
         private SaveTerminalUI terminalUI;
+        private TerminalMalfunctionSparks malfunctionSparks;
         private MeshRenderer meshRenderer;
         private MaterialPropertyBlock screenPropBlock;
         private int screenMaterialIndex = -1;
@@ -64,6 +70,9 @@ namespace Eco.Save
         public SaveTerminalProfile Profile => profile;
         public bool IsTerminalOpen => isTerminalOpen;
         public SaveTerminalUI TerminalUI => terminalUI;
+        public Vector3 ScreenFrontCenterWorld => screenFrontCenterWorld;
+        public Vector3 ScreenForwardWorld => screenForwardWorld;
+        public Vector2 ScreenWorldSize => screenWorldSize;
 
         public string PromptText => "Acessar Terminal de Sincronização";
 
@@ -81,6 +90,7 @@ namespace Eco.Save
         private void Awake()
         {
             terminalUI = GetComponent<SaveTerminalUI>();
+            malfunctionSparks = GetComponent<TerminalMalfunctionSparks>();
             meshRenderer = GetComponent<MeshRenderer>();
             screenPropBlock = new MaterialPropertyBlock();
 
@@ -90,6 +100,10 @@ namespace Eco.Save
             }
 
             DetectScreenGeometry();
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.PositionAtScreen(screenFrontCenterWorld, screenForwardWorld, screenWorldSize);
+            }
             EnsureTerminalCamera();
             BuildSpatialIndicator();
         }
@@ -108,8 +122,19 @@ namespace Eco.Save
             hasBeenActivated = synced;
             ApplyScreenEmission(synced ? activeEmissionColor : standbyEmissionColor, synced ? activeEmissionIntensity * 0.65f : standbyEmissionIntensity);
 
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(true);
+                malfunctionSparks.SetIntensityMultiplier(synced ? postSyncSparkIntensity : 1f);
+            }
+
             PlayerController pc = FindAnyObjectByType<PlayerController>();
             if (pc != null) cachedPlayerTransform = pc.transform;
+        }
+
+        private void OnDestroy()
+        {
+            GamePauseManager.ReleasePause(this);
         }
 
         private void Update()
@@ -133,6 +158,7 @@ namespace Eco.Save
 
             isTerminalOpen = true;
             hasBeenActivated = true;
+            GamePauseManager.AcquirePause(this);
 
             if (activePlayerController != null)
             {
@@ -149,6 +175,11 @@ namespace Eco.Save
                 terminalCamera.Priority.Value = activeCameraPriority;
             }
 
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(false);
+            }
+
             bool synced = EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsTerminalSynced(profile.terminalId);
             terminalUI.EnterTerminal(synced);
         }
@@ -162,6 +193,11 @@ namespace Eco.Save
             }
 
             EcoSaveManager.Instance.SaveFromTerminal(profile.terminalId, profile.floorLabel, activeInteractor);
+
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetIntensityMultiplier(postSyncSparkIntensity);
+            }
         }
 
         private void HandleDisconnectRequested()
@@ -174,6 +210,11 @@ namespace Eco.Save
             if (terminalCamera != null)
             {
                 terminalCamera.Priority.Value = inactiveCameraPriority;
+            }
+
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(true);
             }
 
             ApplyScreenEmission(activeEmissionColor, activeEmissionIntensity * 0.7f);
@@ -197,6 +238,7 @@ namespace Eco.Save
             activeInteractor = null;
             activePlayerController = null;
             activePlayerInteractor = null;
+            GamePauseManager.ReleasePause(this);
         }
 
         private void UpdateSpatialIndicator()

@@ -46,6 +46,7 @@ namespace Eco.Enemies.Striker
         [SerializeField] private float firstHitDamage = 15f;
         [SerializeField] private float secondHitDamage = 25f;
         [SerializeField] private float attackRange = 2.65f;
+        [SerializeField] private float maxAttackVerticalDelta = 1.6f;
         [SerializeField] private float attackHitRadius = 3.0f;
         [SerializeField] private float attackArcAngle = 125f;
         [SerializeField] private float attackDuration = 2.875f;
@@ -480,6 +481,21 @@ namespace Eco.Enemies.Striker
             pinnedPlayer = null;
         }
 
+        public bool IsPlayerWithinAttackReach(float rangeMultiplier = 1f)
+        {
+            if (vision.PlayerTransform == null)
+            {
+                vision.ResolvePlayer();
+                if (vision.PlayerTransform == null) return false;
+            }
+
+            Vector3 delta = vision.PlayerTransform.position - transform.position;
+            if (Mathf.Abs(delta.y) > maxAttackVerticalDelta) return false;
+
+            delta.y = 0f;
+            return delta.magnitude <= attackRange * rangeMultiplier;
+        }
+
         private bool IsPlayerInMeleeArc()
         {
             if (vision.PlayerTransform == null)
@@ -487,6 +503,9 @@ namespace Eco.Enemies.Striker
                 vision.ResolvePlayer();
                 if (vision.PlayerTransform == null) return false;
             }
+
+            float verticalDelta = Mathf.Abs(vision.PlayerTransform.position.y - transform.position.y);
+            if (verticalDelta > maxAttackVerticalDelta) return false;
 
             Vector3 playerPos = vision.GetPlayerAimPoint();
             Vector3 flatToPlayer = playerPos - transform.position;

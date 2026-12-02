@@ -33,6 +33,7 @@ namespace Eco.Enemies.Watcher.States
         public void Enter()
         {
             watcher.SetVisorCombatMode();
+            watcher.SetAimingAnimation(true);
 
             phase = SubPhase.AimingAndFiring;
             shotsFiredInBurst = 0;
@@ -113,6 +114,7 @@ namespace Eco.Enemies.Watcher.States
 
         public void Exit()
         {
+            watcher.SetAimingAnimation(false);
             shotsFiredInBurst = 0;
             wantsCoverImmediately = false;
         }

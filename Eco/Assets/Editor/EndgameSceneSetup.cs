@@ -100,6 +100,7 @@ namespace Eco.Editor
             }
 
             interactable.AssignReferences(vcam, emergencyLight, p1Lights.ToArray(), overlay);
+            TerminalSparksSceneSetup.ConfigureSparksOnTerminal(finalObj.gameObject);
             EditorUtility.SetDirty(finalObj.gameObject);
             EditorUtility.SetDirty(vcam);
             EditorUtility.SetDirty(emergencyLight);

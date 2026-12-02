@@ -549,6 +549,9 @@ namespace Eco.Enemies.Boss
             }
         }
 
+        private static readonly Color Phase1SteamColor = new Color(0.84f, 0.87f, 0.90f, 0.52f);
+        private static readonly Color Phase2DarkSmokeColor = new Color(0.20f, 0.18f, 0.17f, 0.78f);
+
         private void ApplyPistonEffects(bool phase2, bool alive)
         {
             if (pistonSteamParticles != null)
@@ -556,6 +559,8 @@ namespace Eco.Enemies.Boss
                 foreach (ParticleSystem ps in pistonSteamParticles)
                 {
                     if (ps == null) continue;
+                    var main = ps.main;
+                    main.startColor = phase2 ? Phase2DarkSmokeColor : Phase1SteamColor;
                     var em = ps.emission;
                     if (!alive)
                     {
@@ -563,7 +568,7 @@ namespace Eco.Enemies.Boss
                     }
                     else
                     {
-                        em.rateOverTime = phase2 ? 26f : 7f;
+                        em.rateOverTime = phase2 ? 28f : 16f;
                         if (!ps.isPlaying) ps.Play();
                     }
                 }

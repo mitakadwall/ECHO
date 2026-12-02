@@ -58,6 +58,7 @@ namespace Eco.Enemies.Watcher
         [SerializeField] private float muzzleFlashDuration = 0.06f;
 
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        private static readonly int IsAimingHash = Animator.StringToHash("IsAiming");
         private static readonly int AlertHash = Animator.StringToHash("Alert");
         private static readonly int DieHash = Animator.StringToHash("Die");
 
@@ -72,11 +73,10 @@ namespace Eco.Enemies.Watcher
         private WatcherAttackState attackState;
         private WatcherDeadState deadState;
 
-        private Quaternion weaponRestLocalRot;
-        private bool hasWeaponRestRot;
         private float currentRecoil;
         private float muzzleFlashTimer;
         private float staggerTimer;
+        private bool isAiming;
         private bool isInitialized;
 
         // Public accessors for states and editor/debug inspection
@@ -128,12 +128,6 @@ namespace Eco.Enemies.Watcher
             if (animator == null)
             {
                 animator = GetComponentInChildren<Animator>();
-            }
-
-            if (weaponBone != null)
-            {
-                weaponRestLocalRot = weaponBone.localRotation;
-                hasWeaponRestRot = true;
             }
 
             if (muzzleFlashLight != null)
@@ -256,6 +250,13 @@ namespace Eco.Enemies.Watcher
             health?.SetVisorColor(alertVisorColor);
         }
 
+        public void SetAimingAnimation(bool aiming)
+        {
+            isAiming = aiming;
+            if (animator == null) return;
+            animator.SetBool(IsAimingHash, aiming);
+        }
+
         public void TriggerAlertAnimation()
         {
             if (animator == null) return;
@@ -265,7 +266,9 @@ namespace Eco.Enemies.Watcher
 
         public void TriggerDeathAnimation()
         {
+            isAiming = false;
             if (animator == null) return;
+            animator.SetBool(IsAimingHash, false);
             animator.SetFloat(SpeedHash, 0f);
             animator.SetTrigger(DieHash);
         }
@@ -454,6 +457,29 @@ namespace Eco.Enemies.Watcher
             animator.SetFloat(SpeedHash, normalizedSpeed, 0.1f, Time.deltaTime);
         }
 
+        private void LateUpdate()
+        {
+            if (!isInitialized || health == null || health.IsDead || weaponBone == null) return;
+
+            float pitchOffset = 0f;
+            if (isAiming && vision != null && vision.PlayerTransform != null)
+            {
+                Vector3 toTarget = vision.GetPlayerAimPoint() - weaponBone.position;
+                float horiz = new Vector2(toTarget.x, toTarget.z).magnitude;
+                if (horiz > 0.2f)
+                {
+                    // Positive angle pitches the barrel (+Y bone axis) upward toward elevated targets
+                    pitchOffset = Mathf.Clamp(Mathf.Atan2(toTarget.y, horiz) * Mathf.Rad2Deg, -25f, 25f);
+                }
+            }
+
+            float totalPitch = pitchOffset + currentRecoil;
+            if (Mathf.Abs(totalPitch) > 0.01f)
+            {
+                weaponBone.localRotation *= Quaternion.Euler(-totalPitch, 0f, 0f);
+            }
+        }
+
         private void UpdateWeaponAndMuzzleVisuals(float deltaTime)
         {
             if (muzzleFlashTimer > 0f)
@@ -465,17 +491,13 @@ namespace Eco.Enemies.Watcher
                 }
             }
 
-            if (hasWeaponRestRot && weaponBone != null)
+            if (currentRecoil > 0.01f)
             {
-                if (currentRecoil > 0.01f)
-                {
-                    currentRecoil = Mathf.MoveTowards(currentRecoil, 0f, deltaTime * 55f);
-                    weaponBone.localRotation = weaponRestLocalRot * Quaternion.Euler(-currentRecoil, 0f, 0f);
-                }
-                else if (weaponBone.localRotation != weaponRestLocalRot)
-                {
-                    weaponBone.localRotation = weaponRestLocalRot;
-                }
+                currentRecoil = Mathf.MoveTowards(currentRecoil, 0f, deltaTime * 55f);
+            }
+            else
+            {
+                currentRecoil = 0f;
             }
         }
 

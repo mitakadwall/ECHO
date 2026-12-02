@@ -139,6 +139,7 @@ namespace Eco.Editor
             vcam.Priority.Value = 0;
 
             interactable.AssignTerminalCamera(vcam);
+            TerminalSparksSceneSetup.ConfigureSparksOnTerminal(target);
             EditorUtility.SetDirty(target);
             EditorUtility.SetDirty(vcam);
         }

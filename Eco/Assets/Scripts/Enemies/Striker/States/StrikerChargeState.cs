@@ -56,10 +56,9 @@ namespace Eco.Enemies.Striker.States
                 return;
             }
 
-            float distToPlayer = striker.Vision.GetDistanceToPlayer();
             bool hasLOS = striker.Vision.HasLineOfSightToPlayer();
 
-            if (distToPlayer <= striker.AttackRange && hasLOS)
+            if (striker.IsPlayerWithinAttackReach() && hasLOS)
             {
                 striker.ChangeState(striker.AttackState);
                 return;

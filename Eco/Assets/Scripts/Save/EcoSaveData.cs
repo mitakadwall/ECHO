@@ -30,11 +30,14 @@ namespace Eco.Save
 
         public bool pavimento5PuzzleSolved;
         public bool pavimento2PuzzleSolved;
+        public bool protocolIntroPlayed;
+        public bool pavimento2PuzzleIntroPlayed;
 
         public List<string> syncedTerminalIds = new List<string>();
         public List<string> collectedFragmentIds = new List<string>();
         public List<string> collectedEnergyCellIds = new List<string>();
         public List<string> defeatedEnemyIds = new List<string>();
+        public List<int> unlockedPassageFloors = new List<int>();
 
         public Vector3 GetPlayerPosition() => new Vector3(playerPosX, playerPosY, playerPosZ);
 

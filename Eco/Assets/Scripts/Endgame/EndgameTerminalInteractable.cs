@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using Eco.Combat;
 using Eco.Interaction;
 using Eco.Player;
+using Eco.VFX;
 
 namespace Eco.Endgame
 {
@@ -68,9 +69,16 @@ namespace Eco.Endgame
         [SerializeField] private Color warningAmber = new Color(0.95f, 0.62f, 0.14f);
         [SerializeField] private Color errorRed = new Color(0.95f, 0.14f, 0.12f);
 
+        [Header("Malfunction Sparks")]
+        [SerializeField, Range(0f, 1f)] private float preBossSparkIntensity = 0.75f;
+        [SerializeField, Range(0f, 2f)] private float unlockedSparkIntensity = 1.0f;
+        [SerializeField, Range(0f, 3f)] private float errorSparkIntensity = 2.2f;
+        [SerializeField, Range(0f, 0.5f)] private float blackoutSparkIntensity = 0.16f;
+
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
         private EndgameTerminalUI terminalUI;
+        private TerminalMalfunctionSparks malfunctionSparks;
         private MeshRenderer meshRenderer;
         private MaterialPropertyBlock screenPropBlock;
         private int screenMaterialIndex = -1;
@@ -92,6 +100,9 @@ namespace Eco.Endgame
         public bool IsBossDefeated => isBossDefeated;
         public EndgameTerminalUI TerminalUI => terminalUI;
         public EndgameOverlayUI OverlayUI => overlayUI;
+        public Vector3 ScreenFrontCenterWorld => screenFrontCenterWorld;
+        public Vector3 ScreenForwardWorld => screenForwardWorld;
+        public Vector2 ScreenWorldSize => screenWorldSize;
 
         public string PromptText => "Acessar Terminal de Sincronização Central";
 
@@ -107,11 +118,16 @@ namespace Eco.Endgame
         {
             Instance = this;
             terminalUI = GetComponent<EndgameTerminalUI>();
+            malfunctionSparks = GetComponent<TerminalMalfunctionSparks>();
             meshRenderer = GetComponent<MeshRenderer>();
             screenPropBlock = new MaterialPropertyBlock();
             initialAmbientLight = RenderSettings.ambientLight;
 
             DetectScreenGeometry();
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.PositionAtScreen(screenFrontCenterWorld, screenForwardWorld, screenWorldSize);
+            }
             EnsureTerminalCamera();
             BuildSpatialIndicator();
         }
@@ -223,6 +239,11 @@ namespace Eco.Endgame
             isBossDefeated = true;
             currentStage = EndgameStage.UnlockedAwaitingApproach;
             if (emergencyPathLight != null) emergencyPathLight.enabled = true;
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(true);
+                malfunctionSparks.SetIntensityMultiplier(unlockedSparkIntensity, allowFlash: true);
+            }
             Debug.Log("[Endgame] Terminal de Sincronização Central desbloqueado. Aproxime-se do objeto 'final' no Pavimento 01.");
         }
 
@@ -252,6 +273,11 @@ namespace Eco.Endgame
             terminalUI.SetMode(EndgameScreenMode.Offline);
             ApplyScreenEmission(Color.black, 0f);
             if (emergencyPathLight != null) emergencyPathLight.enabled = false;
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(true);
+                malfunctionSparks.SetIntensityMultiplier(preBossSparkIntensity, allowFlash: true);
+            }
         }
 
         private void UpdateApproachAutoWake()
@@ -292,6 +318,7 @@ namespace Eco.Endgame
 
             if (playerController != null) playerController.SetControlLocked(true);
             if (playerInteractor != null) playerInteractor.IsInteractionBlocked = true;
+            if (malfunctionSparks != null) malfunctionSparks.SetSparksEnabled(false);
 
             // Focus camera on the Central Synchronization Terminal (slightly offset so bottom dialogue never overlaps the monitor)
             if (terminalCamera != null)
@@ -408,6 +435,12 @@ namespace Eco.Endgame
                 true);
             ApplyScreenEmission(errorRed, 3.0f);
             if (armLight != null) armLight.SetEndgameOverride(true, warningAmber, 2.2f);
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(true);
+                malfunctionSparks.SetIntensityMultiplier(errorSparkIntensity, allowFlash: true);
+                malfunctionSparks.TriggerImmediateBurst(10, true);
+            }
 
             yield return new WaitForSecondsRealtime(2.4f);
 
@@ -433,6 +466,13 @@ namespace Eco.Endgame
             currentStage = EndgameStage.Stage5BlackoutAndArm;
             terminalUI.SetMode(EndgameScreenMode.Blackout);
             terminalUI.SetGlitchIntensity(0f);
+
+            // Keep sparks fizzling very weakly without flash light so ECO's forearm remains the clear focus
+            if (malfunctionSparks != null)
+            {
+                malfunctionSparks.SetSparksEnabled(true);
+                malfunctionSparks.SetIntensityMultiplier(blackoutSparkIntensity, allowFlash: false);
+            }
 
             yield return StartCoroutine(ExtinguishChamberAndEmissivesRoutine(armLight, 1.4f));
 
@@ -533,6 +573,11 @@ namespace Eco.Endgame
                 {
                     if (r != null) protectedRenderers.Add(r);
                 }
+            }
+            if (malfunctionSparks != null && malfunctionSparks.SparkParticles != null)
+            {
+                Renderer sparkRend = malfunctionSparks.SparkParticles.GetComponent<Renderer>();
+                if (sparkRend != null) protectedRenderers.Add(sparkRend);
             }
 
             // Collect lights to extinguish

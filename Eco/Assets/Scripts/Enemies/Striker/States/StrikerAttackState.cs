@@ -109,8 +109,7 @@ namespace Eco.Enemies.Striker.States
             // Brief pause after animation ends before deciding next state
             if (elapsed >= duration + striker.PostAttackPause)
             {
-                float dist = striker.Vision.GetDistanceToPlayer();
-                if (dist <= striker.AttackRange * 1.05f && striker.Vision.HasLineOfSightToPlayer())
+                if (striker.IsPlayerWithinAttackReach(1.05f) && striker.Vision.HasLineOfSightToPlayer())
                 {
                     Enter();
                 }

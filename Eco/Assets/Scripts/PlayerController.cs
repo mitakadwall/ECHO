@@ -34,12 +34,14 @@ namespace Eco.Player
         private int airJumpsRemaining;
         private int movementOverrideCount;
         private bool isControlLocked;
+        private bool isMovementLocked;
 
         public CharacterController CharacterController => characterController;
         public Transform CameraRoot => cameraRoot;
         public bool IsGrounded => characterController != null && characterController.isGrounded;
         public bool IsMovementOverridden => movementOverrideCount > 0;
         public bool IsControlLocked => isControlLocked;
+        public bool IsMovementLocked => isMovementLocked;
         public float Gravity => gravity;
         public Vector3 Velocity => velocity;
         public Vector2 CurrentMoveInput { get; private set; }
@@ -63,6 +65,15 @@ namespace Eco.Player
 
             HandleCursorToggle();
             HandleMouseLook();
+
+            if (isMovementLocked)
+            {
+                CurrentMoveInput = Vector2.zero;
+                PlanarMoveDirection = Vector3.zero;
+                ApplyGravityWhileMovementLocked();
+                return;
+            }
+
             ReadMoveInput();
 
             if (!IsMovementOverridden)
@@ -97,7 +108,7 @@ namespace Eco.Player
                 pitch = Mathf.Clamp(pitch - mouseDelta.y, minPitch, maxPitch);
             }
 
-            currentRoll = Mathf.Lerp(currentRoll, targetRoll, Time.deltaTime * cameraRollSpeed);
+            currentRoll = Mathf.Lerp(currentRoll, targetRoll, Time.unscaledDeltaTime * cameraRollSpeed);
 
             if (cameraRoot != null)
             {
@@ -198,6 +209,45 @@ namespace Eco.Player
         public CollisionFlags MoveCharacter(Vector3 motion)
         {
             return characterController.Move(motion);
+        }
+
+        /// <summary>
+        /// Locks or unlocks ONLY player locomotion (WASD / Jump / Sprint) while keeping
+        /// first-person mouse look active so the player can still look around during dialogues.
+        /// </summary>
+        public void SetMovementLocked(bool locked)
+        {
+            if (isMovementLocked == locked) return;
+
+            isMovementLocked = locked;
+            if (locked)
+            {
+                BeginMovementOverride();
+                velocity.x = 0f;
+                velocity.z = 0f;
+                if (velocity.y > 0f) velocity.y = 0f;
+                CurrentMoveInput = Vector2.zero;
+                PlanarMoveDirection = Vector3.zero;
+            }
+            else
+            {
+                EndMovementOverride();
+            }
+        }
+
+        private void ApplyGravityWhileMovementLocked()
+        {
+            if (characterController == null || !characterController.enabled) return;
+
+            if (characterController.isGrounded && velocity.y < 0f)
+            {
+                velocity.y = -2f;
+            }
+            else
+            {
+                velocity.y += gravity * Time.deltaTime;
+                characterController.Move(new Vector3(0f, velocity.y * Time.deltaTime, 0f));
+            }
         }
 
         /// <summary>
