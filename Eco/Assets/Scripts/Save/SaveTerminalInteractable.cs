@@ -2,6 +2,7 @@ using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
+using Eco.Audio;
 using Eco.Core;
 using Eco.Interaction;
 using Eco.Player;
@@ -181,6 +182,7 @@ namespace Eco.Save
             }
 
             bool synced = EcoSaveManager.Instance != null && EcoSaveManager.Instance.IsTerminalSynced(profile.terminalId);
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.TerminalOpenSync, 0.85f, 1.0f);
             terminalUI.EnterTerminal(synced);
         }
 
@@ -193,6 +195,7 @@ namespace Eco.Save
             }
 
             EcoSaveManager.Instance.SaveFromTerminal(profile.terminalId, profile.floorLabel, activeInteractor);
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.TerminalOpenSync, 1.0f, 1.12f);
 
             if (malfunctionSparks != null)
             {
@@ -205,6 +208,7 @@ namespace Eco.Save
             if (!isTerminalOpen) return;
 
             isTerminalOpen = false;
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.UiHoverClickError, 0.75f, 0.82f);
             terminalUI.ExitTerminalKeepPowered();
 
             if (terminalCamera != null)

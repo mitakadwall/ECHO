@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using Eco.Audio;
 
 namespace Eco.VFX
 {
@@ -179,6 +180,7 @@ namespace Eco.VFX
 
             if (!sparkParticles.isPlaying) sparkParticles.Play();
             sparkParticles.Emit(Mathf.Max(1, sparkCount));
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.TerminalSparksZap, sparkParticles.transform.position, Mathf.Clamp(intensityMultiplier, 0.3f, 1.2f));
 
             if (triggerFlash && enableMicroFlash && flashAllowed && microFlashLight != null)
             {
@@ -231,6 +233,7 @@ namespace Eco.VFX
 
             int count = Random.Range(scaledMin, scaledMax + 1);
             sparkParticles.Emit(count);
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.TerminalSparksZap, sparkParticles.transform.position, Mathf.Clamp(intensityMultiplier * 0.7f, 0.2f, 1.0f), -1f, 0.25f);
 
             if (enableMicroFlash && flashAllowed && microFlashLight != null)
             {

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Eco.Audio;
 
 namespace Eco.Puzzle
 {
@@ -123,9 +124,12 @@ namespace Eco.Puzzle
         {
             if (isSolved || isResetting) return;
 
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleLeverPull, lever.transform.position);
+
             if (lever.LeverColor == sequence[currentStep])
             {
                 currentStep++;
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleToneNotes, lever.transform.position, 0.85f, GetColorPitch(lever.LeverColor));
                 Debug.Log($"[Pavimento5Puzzle] Alavanca correta ({lever.LeverColor}) [{currentStep}/{sequence.Length}]");
 
                 if (currentStep >= sequence.Length)
@@ -163,8 +167,10 @@ namespace Eco.Puzzle
             if (lockedDoor != null)
             {
                 doorTargetPos = doorClosedPos + doorOpenOffset;
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.DoorHydraulicSlide, lockedDoor.position);
             }
 
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleErrorSolved, monitorRenderer != null ? monitorRenderer.transform.position : transform.position);
             Debug.Log("[Pavimento5Puzzle] Puzzle resolvido! Porta desbloqueada.");
         }
 
@@ -177,6 +183,7 @@ namespace Eco.Puzzle
             for (int i = 0; i < sequence.Length; i++)
             {
                 SetMonitorScreenColor(GetColor(sequence[i]), flashEmissionIntensity);
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleToneNotes, monitorRenderer != null ? monitorRenderer.transform.position : transform.position, 0.85f, GetColorPitch(sequence[i]));
                 yield return new WaitForSeconds(colorDisplayDuration);
 
                 SetMonitorScreenColor(Color.black, 0f);
@@ -201,6 +208,7 @@ namespace Eco.Puzzle
             isResetting = true;
             isDisplayingSequence = false;
             currentStep = 0;
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.FragileGrateLocked, monitorRenderer != null ? monitorRenderer.transform.position : transform.position, 0.9f, 0.85f);
 
             for (int i = 0; i < 2; i++)
             {
@@ -231,6 +239,17 @@ namespace Eco.Puzzle
                 int j = Random.Range(0, i + 1);
                 (sequence[i], sequence[j]) = (sequence[j], sequence[i]);
             }
+        }
+
+        private float GetColorPitch(PuzzleColor pc)
+        {
+            return pc switch
+            {
+                PuzzleColor.Purple => 0.94f,
+                PuzzleColor.Yellow => 1.12f,
+                PuzzleColor.Cyan => 1.33f,
+                _ => 1.0f
+            };
         }
 
         private Color GetColor(PuzzleColor pc)

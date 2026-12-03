@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 
 namespace Eco.Player
 {
@@ -120,6 +121,7 @@ namespace Eco.Player
             controller.SetVerticalVelocity(0f);
             controller.ResetAirJumps();
             controller.BeginMovementOverride();
+            EcoAudioManager.Instance?.StartLoop(this, EcoSoundId.PlayerWallrunLoop, force2D: true);
         }
 
         private void UpdateWallRun()
@@ -156,6 +158,7 @@ namespace Eco.Player
 
             wallJumpMomentum = wallNormal * wallJumpSideForce;
             wallJumpMomentumTimer = 0.22f;
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerJumpDouble, 0.95f, 1.12f);
         }
 
         private void StopWallRun()
@@ -163,6 +166,7 @@ namespace Eco.Player
             isWallRunning = false;
             controller.SetCameraRoll(0f);
             controller.EndMovementOverride();
+            EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.PlayerWallrunLoop);
         }
     }
 }

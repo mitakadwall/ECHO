@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 using Eco.Core;
 using Eco.Player;
 using Eco.Save;
@@ -290,7 +291,10 @@ namespace Eco.MemoryFragments
                 if (line == null) continue;
 
                 overlay.ShowSubtitle(line.speaker, line.text, line.IsNexus);
-                yield return WaitSkippableBySpace(line.durationSeconds, lockPlayerControl);
+                float clipLen = EcoAudioManager.Instance != null ? EcoAudioManager.Instance.PlayVoice(line.IsNexus, line.text) : 0f;
+                float waitTime = clipLen > 0.1f ? Mathf.Max(line.durationSeconds, clipLen + 0.15f) : line.durationSeconds;
+                yield return WaitSkippableBySpace(waitTime, lockPlayerControl);
+                EcoAudioManager.Instance?.StopVoice();
                 overlay.HideSubtitle();
 
                 if (line.pauseAfterSeconds > 0f)
@@ -325,9 +329,11 @@ namespace Eco.MemoryFragments
         {
             MemoryFragmentOverlayUI overlay = EnsureOverlay();
             overlay.ShowSubtitle(speaker, text, true);
+            float clipLen = EcoAudioManager.Instance != null ? EcoAudioManager.Instance.PlayVoice(true, text) : 0f;
+            float waitTime = clipLen > 0.1f ? Mathf.Max(duration, clipLen + 0.2f) : duration;
 
             float elapsed = 0f;
-            while (elapsed < duration && !isDialoguePlaying)
+            while (elapsed < waitTime && !isDialoguePlaying)
             {
                 elapsed += Time.unscaledDeltaTime;
                 yield return null;

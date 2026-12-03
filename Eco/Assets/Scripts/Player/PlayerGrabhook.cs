@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 using Eco.Combat;
 
 namespace Eco.Player
@@ -153,6 +154,9 @@ namespace Eco.Player
             controller.ResetAirJumps();
             controller.BeginMovementOverride();
 
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.GrabhookFireLatch);
+            EcoAudioManager.Instance?.StartLoop(this, EcoSoundId.GrabhookPullLoop, force2D: true);
+
             if (grabhookAnimator != null)
             {
                 grabhookAnimator.SetBool(IsPullingHash, true);
@@ -214,6 +218,7 @@ namespace Eco.Player
             isPulling = false;
             hookedTarget = null;
             controller.EndMovementOverride();
+            EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.GrabhookPullLoop);
 
             if (grabhookAnimator != null)
             {
@@ -226,6 +231,7 @@ namespace Eco.Player
             {
                 controller.SetVerticalVelocity(releaseJumpBoost);
                 controller.ResetAirJumps();
+                EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerJumpDouble, 0.85f, 1.15f);
             }
             else
             {

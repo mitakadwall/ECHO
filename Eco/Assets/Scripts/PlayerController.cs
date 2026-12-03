@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 
 namespace Eco.Player
 {
@@ -35,6 +36,9 @@ namespace Eco.Player
         private int movementOverrideCount;
         private bool isControlLocked;
         private bool isMovementLocked;
+        private bool wasGroundedLastFrame = true;
+        private float peakAirDownVelocity;
+        private float footstepTimer;
 
         public CharacterController CharacterController => characterController;
         public Transform CameraRoot => cameraRoot;
@@ -147,28 +151,56 @@ namespace Eco.Player
             bool isGrounded = characterController.isGrounded;
             if (isGrounded)
             {
+                if (!wasGroundedLastFrame && peakAirDownVelocity < -4.2f)
+                {
+                    float landVol = Mathf.Clamp(Mathf.InverseLerp(-4.2f, -15f, peakAirDownVelocity), 0.45f, 1.0f);
+                    EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerLand, landVol);
+                }
+                peakAirDownVelocity = 0f;
                 if (velocity.y < 0f)
                 {
                     velocity.y = -2f;
                 }
                 airJumpsRemaining = maxAirJumps;
             }
+            else
+            {
+                if (velocity.y < peakAirDownVelocity) peakAirDownVelocity = velocity.y;
+            }
+            wasGroundedLastFrame = isGrounded;
 
             bool isSprinting = Keyboard.current.leftShiftKey.isPressed;
             float currentSpeed = isSprinting ? sprintSpeed : walkSpeed;
 
             characterController.Move(PlanarMoveDirection * (currentSpeed * Time.deltaTime));
 
+            // Footstep cadence when moving on ground
+            if (isGrounded && PlanarMoveDirection.sqrMagnitude > 0.04f)
+            {
+                footstepTimer -= Time.deltaTime;
+                if (footstepTimer <= 0f)
+                {
+                    footstepTimer = isSprinting ? 0.34f : 0.48f;
+                    EcoAudioManager.Instance?.Play2D(DetectFootstepSurface(), isSprinting ? 1.0f : 0.72f);
+                }
+            }
+            else
+            {
+                footstepTimer = Mathf.Min(footstepTimer, 0.12f);
+            }
+
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 if (isGrounded)
                 {
                     velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                    EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerJumpDouble, 0.9f, 0.98f);
                 }
                 else if (airJumpsRemaining > 0)
                 {
                     airJumpsRemaining--;
                     velocity.y = Mathf.Sqrt(doubleJumpHeight * -2f * gravity);
+                    EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerJumpDouble, 1.0f, 1.18f);
                 }
             }
 
@@ -287,6 +319,28 @@ namespace Eco.Player
             velocity = Vector3.zero;
 
             if (wasEnabled) characterController.enabled = true;
+        }
+
+        private EcoSoundId DetectFootstepSurface()
+        {
+            if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 1.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                string n = hit.collider.name.ToLowerInvariant();
+                if (n.Contains("metal") || n.Contains("grate") || n.Contains("grade") || n.Contains("catwalk") || n.Contains("passarela") || n.Contains("rail"))
+                {
+                    return EcoSoundId.PlayerFootstepMetal;
+                }
+                Renderer r = hit.collider.GetComponent<Renderer>();
+                if (r != null && r.sharedMaterial != null)
+                {
+                    string mn = r.sharedMaterial.name.ToLowerInvariant();
+                    if (mn.Contains("steel") || mn.Contains("metal") || mn.Contains("grate") || mn.Contains("catwalk"))
+                    {
+                        return EcoSoundId.PlayerFootstepMetal;
+                    }
+                }
+            }
+            return EcoSoundId.PlayerFootstepConcrete;
         }
 
         private void OnControllerColliderHit(ControllerColliderHit hit)

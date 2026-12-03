@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Player;
 
@@ -127,7 +128,13 @@ namespace Eco.Tutorial
             if (hasValidRail)
             {
                 ApplyPositionForCycleTime(cycleTimer);
+                EcoAudioManager.Instance?.StartLoop(this, EcoSoundId.TutorialHazardRail, transform, 0.65f);
             }
+        }
+
+        private void OnDisable()
+        {
+            EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.TutorialHazardRail);
         }
 
         private void Update()

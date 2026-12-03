@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Endgame;
 using Eco.Enemies.Boss.States;
@@ -97,6 +98,7 @@ namespace Eco.Enemies.Boss
         private float staggerTimer;
         private float nextChargeAllowedTime;
         private bool isInitialized;
+        private float bossStepTimer;
 
         // Public accessors
         public string EnemyId => enemyId;
@@ -173,6 +175,7 @@ namespace Eco.Enemies.Boss
 
         private void OnDisable()
         {
+            EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.BossPistonSteamLoop);
             if (health != null)
             {
                 health.OnDamaged -= HandleDamaged;
@@ -224,6 +227,16 @@ namespace Eco.Enemies.Boss
 
             stateMachine.Tick(Time.deltaTime);
             UpdateAnimatorLocomotion();
+
+            if (!health.IsDead && isFightActive && IsOnNavMeshReady() && !agent.isStopped && agent.velocity.sqrMagnitude > 0.36f)
+            {
+                bossStepTimer -= Time.deltaTime;
+                if (bossStepTimer <= 0f)
+                {
+                    bossStepTimer = isPhase2 ? 0.44f : 0.62f;
+                    EcoAudioManager.Instance?.Play3D(EcoSoundId.BossFootstepHeavy, transform.position);
+                }
+            }
         }
 
         public void ConfigureSetup(
@@ -242,7 +255,10 @@ namespace Eco.Enemies.Boss
 
         public void ActivateFight()
         {
+            if (isFightActive) return;
             isFightActive = true;
+            EcoAudioManager.Instance?.SetMusic(EcoMusicState.CombatBoss, 1.0f);
+            EcoAudioManager.Instance?.StartLoop(this, EcoSoundId.BossPistonSteamLoop, transform, 0.85f);
         }
 
         /// <summary>
@@ -294,6 +310,8 @@ namespace Eco.Enemies.Boss
             isPhase2 = true;
             SetAnimatorPhaseSpeed(phase2AnimSpeed);
             ApplyPistonEffects(phase2: true, alive: true);
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.BossPhase2Overheat, transform.position);
+            EcoAudioManager.Instance?.UpdateLoop(this, EcoSoundId.BossPistonSteamLoop, 1.0f, 1.22f);
             Debug.Log("[Carcass-0] FASE 2 — SUPERAQUECIMENTO ATIVADA!");
         }
 
@@ -399,6 +417,7 @@ namespace Eco.Enemies.Boss
             float radius = CurrentSlamRadius;
             Vector3 origin = transform.position + transform.forward * 1.15f;
             BossShockwaveEffect.Spawn(origin, radius, isPhase2);
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.BossSlamPrepareHit, origin, isPhase2 ? 1.0f : 0.9f);
 
             if (vision.PlayerTransform == null)
             {
@@ -442,6 +461,7 @@ namespace Eco.Enemies.Boss
         {
             if (column == null || !column.TryBreak(impactPoint, moveDir)) return;
 
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.BossChargeColumnCrash, impactPoint);
             ApplyStagger(columnCrashStunDuration);
             float selfDmg = column.SelfDamageToBoss;
             if (selfDmg > 0f && !health.IsDead)
@@ -465,6 +485,7 @@ namespace Eco.Enemies.Boss
             {
                 TriggerCancelAttackAnimation();
                 ApplyStagger(impactCancelStaggerDuration);
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyStaggerDeath, hitPoint, 0.9f, 0.85f);
                 ChangeState(walkState);
                 Debug.Log($"[Carcass-0] Ataque CANCELADO pelo Impacto do jogador! Stagger de {impactCancelStaggerDuration:F1}s.");
             }
@@ -512,6 +533,9 @@ namespace Eco.Enemies.Boss
         private void HandleDied()
         {
             isFightActive = false;
+            EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.BossPistonSteamLoop);
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.BossDeathShutdown, transform.position);
+            EcoAudioManager.Instance?.SetMusic(EcoMusicState.None, 2.0f);
 
             if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(enemyId))
             {

@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
+using Eco.Audio;
 using Eco.Player;
 using Eco.Save;
 
@@ -285,7 +286,7 @@ namespace Eco.Cutscene
                         if (!armPoweredOn)
                         {
                             armPoweredOn = true;
-                            // [HOOK DE ÁUDIO FUTURO: som eletrônico do display do braço ligando]
+                            EcoAudioManager.Instance?.Play2D(EcoSoundId.CutsceneIntroBoot);
                         }
                     }
 
@@ -397,7 +398,7 @@ namespace Eco.Cutscene
                 yield return BlendCameraPose(currentPos, cutsceneCamera.transform.rotation, currentPos, doorRot, 0.9f);
 
                 // Emergency light turns on & electronic door lock releases (red -> green)
-                // [HOOK DE ÁUDIO FUTURO: clique metálico da trava eletrônica sendo liberada]
+                EcoAudioManager.Instance?.Play2D(EcoSoundId.DoorHydraulicSlide, 0.85f, 1.15f);
                 SetDoorUnlockedVisuals(true);
                 yield return WaitSecondsSkippable(1.1f);
             }
@@ -407,6 +408,7 @@ namespace Eco.Cutscene
 
         private void FinishCutscene()
         {
+            EcoAudioManager.Instance?.StopVoice();
             HideSubtitle();
             SetBlackAlpha(0f);
             SetPostProcessIntensity(0f);
@@ -507,7 +509,10 @@ namespace Eco.Cutscene
                 subtitleText.text = $"<color=#D9A441><b>NEXUS:</b></color> \"{line}\"";
                 subtitleGroup.alpha = 1f;
             }
-            yield return WaitSecondsSkippable(duration);
+            float clipLen = EcoAudioManager.Instance != null ? EcoAudioManager.Instance.PlayVoice(true, line) : 0f;
+            float waitTime = clipLen > 0.1f ? Mathf.Max(duration, clipLen + 0.15f) : duration;
+            yield return WaitSecondsSkippable(waitTime);
+            EcoAudioManager.Instance?.StopVoice();
             HideSubtitle();
         }
 

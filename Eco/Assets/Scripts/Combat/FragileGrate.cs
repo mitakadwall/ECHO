@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 using Eco.MemoryFragments;
 
 namespace Eco.Combat
@@ -43,6 +44,7 @@ namespace Eco.Combat
 
             if (!passageUnlocked)
             {
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.FragileGrateLocked, hitPoint);
                 Debug.Log($"[FragileGrate] '{name}' bloqueada pelo Protocolo de Memória da NEXUS — Impacto recusado.");
                 if (MemoryProtocolManager.Instance != null)
                 {
@@ -52,6 +54,7 @@ namespace Eco.Combat
             }
 
             isBroken = true;
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.FragileGrateBreak, hitPoint);
             Debug.Log($"[FragileGrate] '{name}' shattered by Impact!");
 
             if (destroyOnBreak)

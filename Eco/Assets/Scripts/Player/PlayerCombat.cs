@@ -1,6 +1,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 using Eco.Combat;
 
 namespace Eco.Player
@@ -166,12 +167,15 @@ namespace Eco.Player
             swingDuration = 0.36f;
             isImpactSwing = false;
 
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.MeleeSwing);
+
             if (TryFindClosestHit(meleeRadius, meleeRange, out RaycastHit bestHit))
             {
                 IDamageable damageable = bestHit.collider.GetComponentInParent<IDamageable>();
                 if (damageable != null)
                 {
                     damageable.TakeDamage(meleeDamage);
+                    EcoAudioManager.Instance?.Play3D(EcoSoundId.MeleeHitMetal, bestHit.point);
                     Debug.Log($"[PlayerCombat] Melee hit dealt {meleeDamage} damage.");
                 }
             }
@@ -183,6 +187,8 @@ namespace Eco.Player
             swingElapsed = 0f;
             swingDuration = 0.44f;
             isImpactSwing = true;
+
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.ImpactStrike);
 
             if (!TryFindClosestHit(impactRadius, impactRange, out RaycastHit bestHit)) return;
 
@@ -272,12 +278,14 @@ namespace Eco.Player
         private void HandleBlockedHit()
         {
             TriggerDisorientationShake(blockedShakeVelocity);
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.ShieldRaiseBlock);
             Debug.Log("[PlayerCombat] Attack blocked by shield (0 damage taken).");
         }
 
         private void HandleDamaged(float amount)
         {
             TriggerDisorientationShake(damagedShakeVelocity);
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerDamageHit);
             Debug.Log($"[PlayerCombat] Player took {amount} damage. HP: {playerHealth.CurrentHealth}/{playerHealth.MaxHealth}");
         }
 

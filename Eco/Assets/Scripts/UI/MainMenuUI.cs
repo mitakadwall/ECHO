@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Eco.Audio;
 using Eco.Save;
 
 namespace Eco.UI
@@ -118,11 +119,13 @@ namespace Eco.UI
             if (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame)
             {
                 selectedIndex = (selectedIndex - 1 + rows.Count) % rows.Count;
+                EcoAudioManager.Instance?.Play2D(EcoSoundId.UiHoverClickError, 0.55f, 0.85f);
                 RefreshRowVisuals();
             }
             else if (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame)
             {
                 selectedIndex = (selectedIndex + 1) % rows.Count;
+                EcoAudioManager.Instance?.Play2D(EcoSoundId.UiHoverClickError, 0.55f, 0.85f);
                 RefreshRowVisuals();
             }
             else if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)
@@ -163,6 +166,7 @@ namespace Eco.UI
         private void ActivateIndex(int idx)
         {
             if (idx < 0 || idx >= rows.Count) return;
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.UiHoverClickError, 0.9f, rows[idx].enabled ? 1.22f : 0.65f);
             rows[idx].onActivate?.Invoke();
         }
 

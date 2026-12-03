@@ -1,0 +1,465 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 267988de17164d0498b8134acc7643e6, type: 3}
+  m_Name: EcoSoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::Eco.Audio.EcoSoundBank
+  entries:
+  - id: 1
+    clip: {fileID: 8300000, guid: bdff1d5873cd8f744a979ccc1bddf7cd, type: 3}
+    category: 0
+    volume: 0.48
+    pitchMin: 0.9
+    pitchMax: 1.12
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 2
+    clip: {fileID: 8300000, guid: 5cb086a436615ce44b09e9a9b0fc12e5, type: 3}
+    category: 0
+    volume: 0.52
+    pitchMin: 0.9
+    pitchMax: 1.12
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 3
+    clip: {fileID: 8300000, guid: 041d62c2fa94c6449bd447a116e415c3, type: 3}
+    category: 0
+    volume: 0.65
+    pitchMin: 0.94
+    pitchMax: 1.08
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 4
+    clip: {fileID: 8300000, guid: 2247d9c9584fce241a39f67d4599e02e, type: 3}
+    category: 0
+    volume: 0.7
+    pitchMin: 0.92
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 5
+    clip: {fileID: 8300000, guid: adb8a24d5594545458bee7fb1fbdd0a6, type: 3}
+    category: 0
+    volume: 0.78
+    pitchMin: 0.94
+    pitchMax: 1.08
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 6
+    clip: {fileID: 8300000, guid: 115a8b5c0185d804ebb90da97483c904, type: 3}
+    category: 0
+    volume: 0.58
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 1
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 7
+    clip: {fileID: 8300000, guid: b1f7447e299c71f4484478653694966c, type: 3}
+    category: 0
+    volume: 0.82
+    pitchMin: 0.95
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 8
+    clip: {fileID: 8300000, guid: 525fd12eb8f95484ba71f7be042d412d, type: 3}
+    category: 0
+    volume: 0.62
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 1
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 9
+    clip: {fileID: 8300000, guid: b96e0c48b54948749b6388c8304aab4e, type: 3}
+    category: 0
+    volume: 0.68
+    pitchMin: 0.92
+    pitchMax: 1.1
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 10
+    clip: {fileID: 8300000, guid: fd7cbfa336a7b79448e464556d472492, type: 3}
+    category: 0
+    volume: 0.88
+    pitchMin: 0.92
+    pitchMax: 1.08
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 2
+    maxDistance: 22
+  - id: 11
+    clip: {fileID: 8300000, guid: 059ac8a039646634c9611be095154e29, type: 3}
+    category: 0
+    volume: 0.95
+    pitchMin: 0.94
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 12
+    clip: {fileID: 8300000, guid: 293119eaac5a8bf42a290151d5eae070, type: 3}
+    category: 0
+    volume: 0.88
+    pitchMin: 0.94
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 13
+    clip: {fileID: 8300000, guid: 30153818b03d851458e64db586a361c8, type: 3}
+    category: 0
+    volume: 0.9
+    pitchMin: 0.94
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 14
+    clip: {fileID: 8300000, guid: 11d542043ab87a64694bd313ea2514bb, type: 3}
+    category: 0
+    volume: 0.92
+    pitchMin: 0.99
+    pitchMax: 1.01
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 15
+    clip: {fileID: 8300000, guid: eb80b2f151cc5034e941cc1c7c4c2dc7, type: 3}
+    category: 0
+    volume: 0.85
+    pitchMin: 0.96
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 3
+    maxDistance: 32
+  - id: 16
+    clip: {fileID: 8300000, guid: f426d6881e3259a41bd7d0779a3dd43b, type: 3}
+    category: 0
+    volume: 0.82
+    pitchMin: 0.94
+    pitchMax: 1.08
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 2.5
+    maxDistance: 30
+  - id: 17
+    clip: {fileID: 8300000, guid: a81c3e5128d76ec45b17975ff162a203, type: 3}
+    category: 0
+    volume: 0.68
+    pitchMin: 0.9
+    pitchMax: 1.12
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 1.5
+    maxDistance: 20
+  - id: 18
+    clip: {fileID: 8300000, guid: d4cc1eb6a03ca594aa5451c86f7c8fb1, type: 3}
+    category: 0
+    volume: 0.84
+    pitchMin: 0.96
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 2.5
+    maxDistance: 26
+  - id: 19
+    clip: {fileID: 8300000, guid: 51436c7c434367a43ab9f74ea313a6b3, type: 3}
+    category: 0
+    volume: 0.92
+    pitchMin: 0.94
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 2.5
+    maxDistance: 26
+  - id: 20
+    clip: {fileID: 8300000, guid: 2b913636e53915e41978ab482849f003, type: 3}
+    category: 0
+    volume: 0.88
+    pitchMin: 0.95
+    pitchMax: 1.05
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 3
+    maxDistance: 30
+  - id: 21
+    clip: {fileID: 8300000, guid: 5e3e88251afc10148b3dae22d445e569, type: 3}
+    category: 0
+    volume: 0.85
+    pitchMin: 0.92
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 4
+    maxDistance: 38
+  - id: 22
+    clip: {fileID: 8300000, guid: 82547b541100eb64a91395fc18795f3d, type: 3}
+    category: 0
+    volume: 0.55
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 1
+    spatial3D: 1
+    minDistance: 3
+    maxDistance: 26
+  - id: 23
+    clip: {fileID: 8300000, guid: 9e873b467b3bc9f45bd37f0a37c12060, type: 3}
+    category: 0
+    volume: 1
+    pitchMin: 0.95
+    pitchMax: 1.05
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 5
+    maxDistance: 45
+  - id: 24
+    clip: {fileID: 8300000, guid: 7e9c119930b58594a8cb8766b98e25d8, type: 3}
+    category: 0
+    volume: 1
+    pitchMin: 0.95
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 5
+    maxDistance: 45
+  - id: 25
+    clip: {fileID: 8300000, guid: a6e3c523a5433024e8c8650c807200b2, type: 3}
+    category: 0
+    volume: 0.98
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 6
+    maxDistance: 48
+  - id: 26
+    clip: {fileID: 8300000, guid: 0131004101b66a84aaf27d29ec2a3770, type: 3}
+    category: 0
+    volume: 1
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 6
+    maxDistance: 50
+  - id: 27
+    clip: {fileID: 8300000, guid: 449a2d30dc60c9e47ae337c3312ffce7, type: 3}
+    category: 0
+    volume: 0.82
+    pitchMin: 0.96
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 28
+    clip: {fileID: 8300000, guid: a6b6544981f946f47a70e6e01e299979, type: 3}
+    category: 0
+    volume: 0.85
+    pitchMin: 0.97
+    pitchMax: 1.03
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 29
+    clip: {fileID: 8300000, guid: d21ff1cb9ace04b46a37a58c392c5007, type: 3}
+    category: 0
+    volume: 0.95
+    pitchMin: 0.94
+    pitchMax: 1.06
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 3
+    maxDistance: 28
+  - id: 30
+    clip: {fileID: 8300000, guid: 4a186ed18918f2347a9654e5ad98a967, type: 3}
+    category: 0
+    volume: 0.78
+    pitchMin: 0.96
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 2
+    maxDistance: 18
+  - id: 31
+    clip: {fileID: 8300000, guid: 7a04b508dde47204eb145282feb268ff, type: 3}
+    category: 0
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 3
+    maxDistance: 24
+  - id: 32
+    clip: {fileID: 8300000, guid: 9c5a4824a5f4fee46a790c9594b30b2c, type: 3}
+    category: 0
+    volume: 0.85
+    pitchMin: 0.95
+    pitchMax: 1.05
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 2
+    maxDistance: 20
+  - id: 33
+    clip: {fileID: 8300000, guid: 472b25010b3395247b66a1fff67027c4, type: 3}
+    category: 0
+    volume: 0.88
+    pitchMin: 0.99
+    pitchMax: 1.01
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 3
+    maxDistance: 26
+  - id: 34
+    clip: {fileID: 8300000, guid: a4f8bf193081d6c4cb9c0144cb3f642f, type: 3}
+    category: 0
+    volume: 0.42
+    pitchMin: 0.85
+    pitchMax: 1.18
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 1.5
+    maxDistance: 14
+  - id: 35
+    clip: {fileID: 8300000, guid: e07994d463c452a449d8879c5f3c86a9, type: 3}
+    category: 3
+    volume: 0.8
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 36
+    clip: {fileID: 8300000, guid: 773df5561f1286a4fb6545257ff200a4, type: 3}
+    category: 0
+    volume: 0.55
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 1
+    spatial3D: 1
+    minDistance: 1.8
+    maxDistance: 14
+  - id: 37
+    clip: {fileID: 8300000, guid: 930dce720e4a11a458f30d50f99d6c6a, type: 3}
+    category: 0
+    volume: 0.85
+    pitchMin: 0.96
+    pitchMax: 1.04
+    isLoop: 0
+    spatial3D: 1
+    minDistance: 3.5
+    maxDistance: 28
+  - id: 38
+    clip: {fileID: 8300000, guid: 81e66f355260f364db79d7e15a8c1a55, type: 3}
+    category: 0
+    volume: 0.88
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 39
+    clip: {fileID: 8300000, guid: f6b97ab0a7ef77841ba664199995ccda, type: 3}
+    category: 0
+    volume: 0.95
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 40
+    clip: {fileID: 8300000, guid: 94844ad95b4da5745b70827c28273f80, type: 3}
+    category: 0
+    volume: 0.52
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 1
+    spatial3D: 1
+    minDistance: 2
+    maxDistance: 18
+  - id: 41
+    clip: {fileID: 8300000, guid: 7f8fc5a67db67294c94e7c81eeb12ac3, type: 3}
+    category: 3
+    volume: 0.78
+    pitchMin: 0.98
+    pitchMax: 1.02
+    isLoop: 0
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 42
+    clip: {fileID: 8300000, guid: 0cda6f879cc446949be14674a66c42c7, type: 3}
+    category: 1
+    volume: 0.85
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 1
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 43
+    clip: {fileID: 8300000, guid: bddb7f0c3de92e249af1d6912ab9cb01, type: 3}
+    category: 2
+    volume: 0.85
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 1
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 44
+    clip: {fileID: 8300000, guid: fc15b4177f0febb4bae07b12cb16af64, type: 3}
+    category: 2
+    volume: 0.92
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 1
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28
+  - id: 45
+    clip: {fileID: 8300000, guid: 7501f32059356f049a734d8c83b40af8, type: 3}
+    category: 2
+    volume: 0.9
+    pitchMin: 1
+    pitchMax: 1
+    isLoop: 1
+    spatial3D: 0
+    minDistance: 2.5
+    maxDistance: 28

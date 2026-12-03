@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 
 namespace Eco.Combat
 {
@@ -54,6 +55,7 @@ namespace Eco.Combat
             {
                 guardBrokenTimer = guardBreakDuration;
                 SetGuardState(false);
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyStaggerDeath, hitPoint, 0.7f, 1.2f);
                 Debug.Log($"[LightRobotGuard] '{name}' defense broken by Impact for {guardBreakDuration:F1}s!");
             }
             else
@@ -64,6 +66,7 @@ namespace Eco.Combat
 
         private void HandleBlockedHit()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.ShieldRaiseBlock, transform.position, 0.85f);
             Debug.Log($"[LightRobotGuard] '{name}' blocked regular attack. Use Impact (F) to break guard!");
         }
 

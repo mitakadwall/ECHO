@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Save;
 
@@ -85,6 +86,7 @@ namespace Eco.Interaction
 
             isConsumed = true;
             ApplyGlow(Color.black, 0f);
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.EnergyCellAbsorb);
 
             if (EcoSaveManager.Instance != null)
             {

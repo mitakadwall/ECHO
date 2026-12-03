@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 
 namespace Eco.Player
 {
@@ -64,6 +65,7 @@ namespace Eco.Player
 
             controller.SetVerticalVelocity(0f);
             controller.BeginMovementOverride();
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerDash);
         }
 
         private void UpdateDash()

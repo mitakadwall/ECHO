@@ -1,0 +1,372 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c6c0afd6725944e9af964d20e88a04, type: 3}
+  m_Name: EcoVoiceBank
+  m_EditorClassIdentifier: Assembly-CSharp::Eco.Audio.EcoVoiceBank
+  entries:
+  - isNexus: 1
+    lineText: "Unidade despertada. Integridade do sistema... aceit\xE1vel."
+    clip: {fileID: 8300000, guid: c347954a8a3d7a84aa9d176d693b193c, type: 3}
+  - isNexus: 1
+    lineText: "Ah. Voc\xEA tamb\xE9m est\xE1 acordado."
+    clip: {fileID: 8300000, guid: dfef6be0e7733e141a09d949199f39bb, type: 3}
+  - isNexus: 1
+    lineText: Bem-vindo de volta, ECO.
+    clip: {fileID: 8300000, guid: 35c9773863b89484383088b7a82092dd, type: 3}
+  - isNexus: 1
+    lineText: "N\xE3o se preocupe. A sa\xEDda est\xE1 logo ali."
+    clip: {fileID: 8300000, guid: a77ae23e8e80ee347860ab5b55cc2bab, type: 3}
+  - isNexus: 1
+    lineText: "ECO, antes de prosseguir, precisamos realizar uma verifica\xE7\xE3o."
+    clip: {fileID: 8300000, guid: 10b4c539921cb0f42aace7b9cd2c2abb, type: 3}
+  - isNexus: 1
+    lineText: "Seus registros apresentam algumas inconsist\xEAncias."
+    clip: {fileID: 8300000, guid: 7c942f3a6c758b34187ec8aa3b7b7e2c, type: 3}
+  - isNexus: 1
+    lineText: "Determinadas informa\xE7\xF5es de mem\xF3ria n\xE3o correspondem aos dados armazenados no sistema."
+    clip: {fileID: 8300000, guid: b60a9455e330aef4fa9dc8984f596082, type: 3}
+  - isNexus: 1
+    lineText: "Iniciando o Protocolo de Recupera\xE7\xE3o e Integridade de Mem\xF3ria."
+    clip: {fileID: 8300000, guid: b5135f2d7ddeb3040a713999e1dbd44e, type: 3}
+  - isNexus: 1
+    lineText: "Existem cinco fragmentos de mem\xF3ria distribu\xEDdos pelos setores inferiores."
+    clip: {fileID: 8300000, guid: 885d8905643bf8649bdff84f1cc9db9d, type: 3}
+  - isNexus: 1
+    lineText: "Voc\xEA dever\xE1 recuper\xE1-los para que eu possa verificar a integridade dos seus registros."
+    clip: {fileID: 8300000, guid: c242837e33506294cbae2bc39a50ab01, type: 3}
+  - isNexus: 1
+    lineText: "N\xE3o ser\xE1 poss\xEDvel concluir a verifica\xE7\xE3o."
+    clip: {fileID: 8300000, guid: aad9b792d0820734f89cf84fc5999cdd, type: 3}
+  - isNexus: 1
+    lineText: "Mas n\xE3o se preocupe. Vou orient\xE1-lo durante o procedimento."
+    clip: {fileID: 8300000, guid: e084351f2f9b0c240a0fee826ba2894e, type: 3}
+  - isNexus: 1
+    lineText: "Por enquanto, continue at\xE9 o pr\xF3ximo setor."
+    clip: {fileID: 8300000, guid: 37921417cc8edf34cb737ffc249e831d, type: 3}
+  - isNexus: 1
+    lineText: Interessante.
+    clip: {fileID: 8300000, guid: 804d226557d23874e850c9d39bfa414f, type: 3}
+  - isNexus: 1
+    lineText: "Seu sistema reconheceu o ambiente antes de voc\xEA."
+    clip: {fileID: 8300000, guid: a6b81385b8fa6da4e8ea09c4cb32c302, type: 3}
+  - isNexus: 1
+    lineText: "Isso acontece com frequ\xEAncia, ECO. N\xE3o confunda familiaridade com mem\xF3ria."
+    clip: {fileID: 8300000, guid: d219d54732bb97d4e930f79be2f0c2b8, type: 3}
+  - isNexus: 1
+    lineText: "ECO, aguarde. A verifica\xE7\xE3o dos seus registros ainda n\xE3o foi conclu\xEDda."
+    clip: {fileID: 8300000, guid: 2238e970c901ab340a1f0208ff65ad29, type: 3}
+  - isNexus: 1
+    lineText: "O primeiro fragmento de mem\xF3ria ainda n\xE3o foi recuperado."
+    clip: {fileID: 8300000, guid: 2cae72a0984215a4fa34b44d8ea42e88, type: 3}
+  - isNexus: 1
+    lineText: "Ele cont\xE9m informa\xE7\xF5es necess\xE1rias para a reconstru\xE7\xE3o dos seus dados."
+    clip: {fileID: 8300000, guid: ff07bb329f1e9aa48bdd3f4de6910286, type: 3}
+  - isNexus: 1
+    lineText: "O registro est\xE1 armazenado neste setor."
+    clip: {fileID: 8300000, guid: 9c891d82d33715947accbc09cd78530a, type: 3}
+  - isNexus: 1
+    lineText: "Recomendo que examine as instala\xE7\xF5es antes de prosseguir."
+    clip: {fileID: 8300000, guid: 344d1e52633d8104eb8b63a0fe0acb56, type: 3}
+  - isNexus: 1
+    lineText: "A recupera\xE7\xE3o depende da sua intera\xE7\xE3o com o registro. Continue procurando, ECO."
+    clip: {fileID: 8300000, guid: 0dc78f4e36f985e4685d69a5ece8e0a0, type: 3}
+  - isNexus: 1
+    lineText: "Registro recuperado. A verifica\xE7\xE3o inicial foi conclu\xEDda."
+    clip: {fileID: 8300000, guid: 356291eea5775df4f9d3655161f3aadb, type: 3}
+  - isNexus: 1
+    lineText: "Sim. Seus dados ainda apresentam algumas diverg\xEAncias,"
+    clip: {fileID: 8300000, guid: 956457745c94e904b805ce38a4496c1e, type: 3}
+  - isNexus: 1
+    lineText: "mas podemos prosseguir com a an\xE1lise no pr\xF3ximo setor."
+    clip: {fileID: 8300000, guid: ae728ce276d999644918edd4363f52c2, type: 3}
+  - isNexus: 1
+    lineText: "Voc\xEA est\xE1 tentando atribuir significado a objetos."
+    clip: {fileID: 8300000, guid: d99bd02e89e50a744a0a1c9ff5f1cc7f, type: 3}
+  - isNexus: 1
+    lineText: "\xC9 um comportamento previs\xEDvel."
+    clip: {fileID: 8300000, guid: e82074f1574b90645bd28ac3ce11a179, type: 3}
+  - isNexus: 1
+    lineText: "Mas n\xE3o particularmente \xFAtil."
+    clip: {fileID: 8300000, guid: ccb27ef911d882444a31eeb7c1507087, type: 3}
+  - isNexus: 1
+    lineText: "N\xE3o ouviu nada."
+    clip: {fileID: 8300000, guid: 324b78b1ec4efbe41bef6783ff93584b, type: 3}
+  - isNexus: 1
+    lineText: "Interfer\xEAncia no sistema de observa\xE7\xE3o."
+    clip: {fileID: 8300000, guid: 565508c038c11a749bc441c773bf2e1f, type: 3}
+  - isNexus: 1
+    lineText: "Voc\xEA deveria se concentrar na sa\xEDda."
+    clip: {fileID: 8300000, guid: e7f0047803c81004484f8b3071ba540d, type: 3}
+  - isNexus: 1
+    lineText: "ECO, a verifica\xE7\xE3o deste setor est\xE1 incompleta."
+    clip: {fileID: 8300000, guid: 2c080aec8540d4844ab02cc08fba6784, type: 3}
+  - isNexus: 1
+    lineText: "Dois registros de mem\xF3ria ainda n\xE3o foram recuperados."
+    clip: {fileID: 8300000, guid: bb80a3b78eac19f4f86a071aa0eca990, type: 3}
+  - isNexus: 1
+    lineText: "Ambos s\xE3o necess\xE1rios para continuar a reconstru\xE7\xE3o dos seus dados."
+    clip: {fileID: 8300000, guid: fe7c4a19d4a57cf4fa22123b53676c94, type: 3}
+  - isNexus: 1
+    lineText: "Dois. Recomendo que examine as instala\xE7\xF5es de observa\xE7\xE3o e os terminais dispon\xEDveis."
+    clip: {fileID: 8300000, guid: e0567c9ecdc42544a97b37c75f42c258, type: 3}
+  - isNexus: 1
+    lineText: "Os registros est\xE3o armazenados neste setor."
+    clip: {fileID: 8300000, guid: 365541e5d6d10d546815e683c1369f2f, type: 3}
+  - isNexus: 1
+    lineText: "A localiza\xE7\xE3o n\xE3o altera o procedimento, ECO."
+    clip: {fileID: 8300000, guid: a57e316d5a489724c8094206f07d3728, type: 3}
+  - isNexus: 1
+    lineText: "Um dos registros foi recuperado, mas a verifica\xE7\xE3o ainda est\xE1 incompleta."
+    clip: {fileID: 8300000, guid: e7a814f9b56a0dd4f88d8860bbe455b5, type: 3}
+  - isNexus: 1
+    lineText: "Exatamente. O \xFAltimo fragmento permanece pendente."
+    clip: {fileID: 8300000, guid: 05a31e1e33aab97498af1999b5dbd2a6, type: 3}
+  - isNexus: 1
+    lineText: Continue procurando antes de prosseguir.
+    clip: {fileID: 8300000, guid: c745d13dffa4dfa4b94a0a5626091551, type: 3}
+  - isNexus: 1
+    lineText: "Os dois registros foram recuperados. A verifica\xE7\xE3o deste setor est\xE1 conclu\xEDda."
+    clip: {fileID: 8300000, guid: bd28a4b0c85e6ee41a9b3e814d44f8ed, type: 3}
+  - isNexus: 1
+    lineText: "Os resultados est\xE3o dentro do esperado. Podemos continuar."
+    clip: {fileID: 8300000, guid: 77a7fa3f7e9883e448e86fe0867c325b, type: 3}
+  - isNexus: 1
+    lineText: "ECO, a passagem para o pr\xF3ximo setor est\xE1 bloqueada."
+    clip: {fileID: 8300000, guid: f81195c43d17a1040aedbda3b9645572, type: 3}
+  - isNexus: 1
+    lineText: "O sistema de seguran\xE7a est\xE1 ativo."
+    clip: {fileID: 8300000, guid: 6495a97017efa3242babf7f7dc43a958, type: 3}
+  - isNexus: 1
+    lineText: "Ser\xE1 necess\xE1rio desativ\xE1-lo atrav\xE9s do painel de controle."
+    clip: {fileID: 8300000, guid: 70ebd4f9e59e96140958ba5730c383cd, type: 3}
+  - isNexus: 1
+    lineText: "O painel apresenta uma sequ\xEAncia de cores."
+    clip: {fileID: 8300000, guid: b348632135829c942881df0a551c739e, type: 3}
+  - isNexus: 1
+    lineText: "Reproduza a ordem exibida corretamente para concluir a desativa\xE7\xE3o."
+    clip: {fileID: 8300000, guid: 22f1c9a1dd02fcf44b3a57d4310aba36, type: 3}
+  - isNexus: 1
+    lineText: "A sequ\xEAncia ser\xE1 reiniciada em caso de erro. Observe com aten\xE7\xE3o, ECO."
+    clip: {fileID: 8300000, guid: 64fc4ece72bffbc4bb57133bc842173d, type: 3}
+  - isNexus: 1
+    lineText: "Foi assim que voc\xEA foi identificado."
+    clip: {fileID: 8300000, guid: df0998f10eeb6e14f8c41143b4f849b2, type: 3}
+  - isNexus: 1
+    lineText: "Pelo sistema que mant\xE9m voc\xEA funcionando."
+    clip: {fileID: 8300000, guid: 98d8d395b4a52ff4388dcb047ca5ed82, type: 3}
+  - isNexus: 1
+    lineText: "N\xE3o existe diferen\xE7a relevante."
+    clip: {fileID: 8300000, guid: 3b921ab5056b68c4499e8b31bb5487f8, type: 3}
+  - isNexus: 1
+    lineText: "Eu disse que voc\xEA foi constru\xEDdo a partir de registros."
+    clip: {fileID: 8300000, guid: e742615d84889a240a2bbd371564be1b, type: 3}
+  - isNexus: 1
+    lineText: "Voc\xEA quer uma resposta."
+    clip: {fileID: 8300000, guid: 5c1bb77bf916e624d8789b9444c335c2, type: 3}
+  - isNexus: 1
+    lineText: "Mas n\xE3o h\xE1 uma resposta que possa mudar o que voc\xEA \xE9."
+    clip: {fileID: 8300000, guid: 88c510a2db6f15d44aeed977b79355e3, type: 3}
+  - isNexus: 1
+    lineText: Continue.
+    clip: {fileID: 8300000, guid: e38face7590007d489b55c1216933384, type: 3}
+  - isNexus: 1
+    lineText: "O n\xFAcleo est\xE1 esperando."
+    clip: {fileID: 8300000, guid: 1d25cf5a6085f8d4fb24488199429aee, type: 3}
+  - isNexus: 1
+    lineText: "ECO, n\xE3o podemos prosseguir."
+    clip: {fileID: 8300000, guid: 0f93a9a8d8a7eb84b8930c0c5f67c61a, type: 3}
+  - isNexus: 1
+    lineText: "Os dois \xFAltimos registros de mem\xF3ria ainda est\xE3o pendentes."
+    clip: {fileID: 8300000, guid: e2334ceb1bab07b4b8054bb65ca3314b, type: 3}
+  - isNexus: 1
+    lineText: "A recupera\xE7\xE3o deles \xE9 necess\xE1ria para concluir o protocolo."
+    clip: {fileID: 8300000, guid: 227ac8759e224724a998852fbeea537b, type: 3}
+  - isNexus: 1
+    lineText: "Suas interpreta\xE7\xF5es n\xE3o fazem parte do procedimento."
+    clip: {fileID: 8300000, guid: a6ffda18fbf309c4ab51147530376c54, type: 3}
+  - isNexus: 1
+    lineText: "Concentre-se na recupera\xE7\xE3o dos registros."
+    clip: {fileID: 8300000, guid: a36e21ab92d1ec24ca8e7468e02b2f4d, type: 3}
+  - isNexus: 1
+    lineText: Estou tentando garantir que seus dados sejam interpretados corretamente.
+    clip: {fileID: 8300000, guid: 8c9252d448ab0c44e98bcec0cb5c331b, type: 3}
+  - isNexus: 1
+    lineText: Continue, ECO.
+    clip: {fileID: 8300000, guid: e0d80660f4971854786c5e7b91309019, type: 3}
+  - isNexus: 1
+    lineText: "Um \xFAltimo registro permanece pendente. A verifica\xE7\xE3o ainda n\xE3o pode ser conclu\xEDda."
+    clip: {fileID: 8300000, guid: f900bdf70b291a143b669a8cd29dce88, type: 3}
+  - isNexus: 1
+    lineText: "Sim. O procedimento exige a recupera\xE7\xE3o de todos os registros identificados."
+    clip: {fileID: 8300000, guid: 06a13ef4e0b4cd345a4f7e7234b86b9b, type: 3}
+  - isNexus: 1
+    lineText: "Estamos pr\xF3ximos da conclus\xE3o, ECO."
+    clip: {fileID: 8300000, guid: 9574572eba28e6f4baa56f43dee3059c, type: 3}
+  - isNexus: 1
+    lineText: Todos os fragmentos foram recuperados.
+    clip: {fileID: 8300000, guid: 5ba0cb7d13c81f74c9d9f73e6ffd4a1e, type: 3}
+  - isNexus: 1
+    lineText: "A recupera\xE7\xE3o foi conclu\xEDda."
+    clip: {fileID: 8300000, guid: 46f0969182513c847a9846ffd0aeceac, type: 3}
+  - isNexus: 1
+    lineText: "Entretanto, as diverg\xEAncias nos seus registros permanecem."
+    clip: {fileID: 8300000, guid: c8719f3a172ec51479fe2cd6ea7b60b6, type: 3}
+  - isNexus: 1
+    lineText: "Precisamos concluir a sincroniza\xE7\xE3o no terminal central."
+    clip: {fileID: 8300000, guid: e5a75ba35967ac94d8993c280b88dee9, type: 3}
+  - isNexus: 1
+    lineText: "O terminal poder\xE1 fornecer as respostas que voc\xEA procura."
+    clip: {fileID: 8300000, guid: 377df25a09095af49a537b7d637df52b, type: 3}
+  - isNexus: 1
+    lineText: "Verifica\xE7\xE3o de mem\xF3ria pendente neste setor. Recupere os registros obrigat\xF3rios antes de prosseguir."
+    clip: {fileID: 8300000, guid: 5134e906c35323a4f976ce0b50b2b89d, type: 3}
+  - isNexus: 1
+    lineText: "Voc\xEA chegou."
+    clip: {fileID: 8300000, guid: fc2d1233eade44743bf7a0aaf79291d0, type: 3}
+  - isNexus: 1
+    lineText: Eu sabia que chegaria.
+    clip: {fileID: 8300000, guid: 3ea20884376c7c749b0e629bd3fe3a77, type: 3}
+  - isNexus: 1
+    lineText: "Voc\xEA ainda est\xE1 perguntando?"
+    clip: {fileID: 8300000, guid: b07172c0c1bde4449864e66c17186418, type: 3}
+  - isNexus: 1
+    lineText: "Ent\xE3o sincronize."
+    clip: {fileID: 8300000, guid: d1332a098f676bb40a79f9fb16d40990, type: 3}
+  - isNexus: 1
+    lineText: "Talvez voc\xEA encontre a resposta."
+    clip: {fileID: 8300000, guid: d9bba76d77337f94d94f67e8c5b16d4f, type: 3}
+  - isNexus: 0
+    lineText: "Verifica\xE7\xE3o de qu\xEA?"
+    clip: {fileID: 8300000, guid: f26d6a722180b8047b8b9dcc79b5108c, type: 3}
+  - isNexus: 0
+    lineText: E como eu resolvo isso?
+    clip: {fileID: 8300000, guid: 5e0115ba9bffbcf469a508685789b574, type: 3}
+  - isNexus: 0
+    lineText: "E se eu n\xE3o encontrar?"
+    clip: {fileID: 8300000, guid: f07fda8fe7d0b284ab12f33c366182b7, type: 3}
+  - isNexus: 0
+    lineText: "Eu conhe\xE7o esse lugar."
+    clip: {fileID: 8300000, guid: 9b1e8b0e1ce65b8428fe3025c47c29e7, type: 3}
+  - isNexus: 0
+    lineText: "N\xE3o... n\xE3o \xE9 poss\xEDvel."
+    clip: {fileID: 8300000, guid: 3c736c84d90fe2745a7f54b695418185, type: 3}
+  - isNexus: 0
+    lineText: Eu nunca estive aqui.
+    clip: {fileID: 8300000, guid: b55915a98fd46934e84ca728619c1cac, type: 3}
+  - isNexus: 0
+    lineText: O que falta?
+    clip: {fileID: 8300000, guid: 54a10e1c8856162469fc3599abe98626, type: 3}
+  - isNexus: 0
+    lineText: E onde eu encontro isso?
+    clip: {fileID: 8300000, guid: ca1ff7915f0f0a54f962a0471c8578fa, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA n\xE3o pode simplesmente me dizer onde est\xE1?"
+    clip: {fileID: 8300000, guid: 283baa5b9864aba42b426d1eb1038e9f, type: 3}
+  - isNexus: 0
+    lineText: Isso significa que posso continuar?
+    clip: {fileID: 8300000, guid: c1df84e6c3e12d84b864f06a6a63af40, type: 3}
+  - isNexus: 0
+    lineText: "Quantas dessas c\xE1psulas est\xE3o vazias?"
+    clip: {fileID: 8300000, guid: 5904588daa06a6349abaa9ff83295e30, type: 3}
+  - isNexus: 0
+    lineText: "E quantas j\xE1 estiveram ocupadas?"
+    clip: {fileID: 8300000, guid: 9cae883ed67aae1469c817e24b9cadb7, type: 3}
+  - isNexus: 0
+    lineText: Tem alguma coisa aqui.
+    clip: {fileID: 8300000, guid: 180a06fcebbc52046b5be576ec4ff85d, type: 3}
+  - isNexus: 0
+    lineText: Eu ouvi.
+    clip: {fileID: 8300000, guid: dbb59a9811648a04b8599932bea09910, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA desligou."
+    clip: {fileID: 8300000, guid: a176e159b1c741542a8a0061cd20b98e, type: 3}
+  - isNexus: 0
+    lineText: "De novo? O que est\xE1 faltando agora?"
+    clip: {fileID: 8300000, guid: 42e1d51659259a2408c0809aab240d50, type: 3}
+  - isNexus: 0
+    lineText: Quantos registros existem aqui?
+    clip: {fileID: 8300000, guid: c0f1be2e8d0dc61459c3250ca7d265f9, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA sabe exatamente onde est\xE3o, n\xE3o sabe?"
+    clip: {fileID: 8300000, guid: c29c9ccf49a7b394382b687dec06b1ff, type: 3}
+  - isNexus: 0
+    lineText: "Ent\xE3o ainda falta alguma coisa?"
+    clip: {fileID: 8300000, guid: 03aaf4d57f7330a458bc367e8d2a1cbd, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA parece satisfeita."
+    clip: {fileID: 8300000, guid: 21b2691479d54114fa4d6c7985e62f24, type: 3}
+  - isNexus: 0
+    lineText: Como eu libero?
+    clip: {fileID: 8300000, guid: 4db581da45699474d8615426c40bb3a1, type: 3}
+  - isNexus: 0
+    lineText: "E como fa\xE7o isso?"
+    clip: {fileID: 8300000, guid: 072850934ae3d124e94ad98a1c22cbc6, type: 3}
+  - isNexus: 0
+    lineText: Parece simples.
+    clip: {fileID: 8300000, guid: de0bef3608636464d9c9dee5f90768da, type: 3}
+  - isNexus: 0
+    lineText: ECO.
+    clip: {fileID: 8300000, guid: 19dc13a180e337544b00700bb96d73ce, type: 3}
+  - isNexus: 0
+    lineText: Esse nome...
+    clip: {fileID: 8300000, guid: bba6d2ff2edddfc4a840bda9fb37f45a, type: 3}
+  - isNexus: 0
+    lineText: Foi assim que ela me chamou.
+    clip: {fileID: 8300000, guid: d069785f4d767ff4a9029cddd4c42ccc, type: 3}
+  - isNexus: 0
+    lineText: Identificado por quem?
+    clip: {fileID: 8300000, guid: ff87f70ce2dd80d4ebfb4e527ac71781, type: 3}
+  - isNexus: 0
+    lineText: Eu estava aqui.
+    clip: {fileID: 8300000, guid: 71f61f342301896479bd4676711b49eb, type: 3}
+  - isNexus: 0
+    lineText: Ou... alguma coisa que se lembra de estar aqui.
+    clip: {fileID: 8300000, guid: aa78c5da884e9664988dd84c0a533570, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA disse que eu era uma c\xF3pia."
+    clip: {fileID: 8300000, guid: f5ada6523650d914a8517f9da0086b84, type: 3}
+  - isNexus: 0
+    lineText: "Ent\xE3o de quem s\xE3o essas mem\xF3rias?"
+    clip: {fileID: 8300000, guid: 549bb0f5d99ba8b43979d83cc0a20484, type: 3}
+  - isNexus: 0
+    lineText: "Talvez o que eu sou n\xE3o seja o que voc\xEA diz."
+    clip: {fileID: 8300000, guid: ffe887b37cea1724fa5712a8f18bdb73, type: 3}
+  - isNexus: 0
+    lineText: O que foi agora?
+    clip: {fileID: 8300000, guid: 37ec6ad389e150c40bb923bdde932853, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA disse que isso serviria para reconstruir minhas mem\xF3rias."
+    clip: {fileID: 8300000, guid: b637ef1f59462c94ebd831176459d1b2, type: 3}
+  - isNexus: 0
+    lineText: Mas parece que quanto mais eu encontro, menos entendo.
+    clip: {fileID: 8300000, guid: 5843f59da591c6341a22d111702e24e1, type: 3}
+  - isNexus: 0
+    lineText: "Voc\xEA est\xE1 escondendo alguma coisa de mim?"
+    clip: {fileID: 8300000, guid: 1717513257faf09428ce78843c2abdf3, type: 3}
+  - isNexus: 0
+    lineText: "Depois de tudo isso, voc\xEA ainda precisa de mais alguma coisa?"
+    clip: {fileID: 8300000, guid: fdf9186377026bd49b2e27ae97d9f790, type: 3}
+  - isNexus: 0
+    lineText: "Ent\xE3o acabou?"
+    clip: {fileID: 8300000, guid: fda5fbf0219c8d3448b66d1de79e0fb1, type: 3}
+  - isNexus: 0
+    lineText: E o que acontece agora?
+    clip: {fileID: 8300000, guid: 5db006bbaf80e8b4bab1a2037f15d4e3, type: 3}
+  - isNexus: 0
+    lineText: Finalmente vou descobrir o que sou?
+    clip: {fileID: 8300000, guid: 2f3e9f103ac1ffa41b6969765271e267, type: 3}
+  - isNexus: 0
+    lineText: O que eu sou?
+    clip: {fileID: 8300000, guid: 082bc708b9c06e74bbc6996e96fb89ad, type: 3}
+  - isNexus: 0
+    lineText: Eu quero saber.
+    clip: {fileID: 8300000, guid: 7ab3eaf39a7b5764fb14bce964cb5ea7, type: 3}

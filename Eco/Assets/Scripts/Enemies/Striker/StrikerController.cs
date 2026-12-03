@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Enemies.FSM;
 using Eco.Enemies.Perception;
@@ -270,6 +271,7 @@ namespace Eco.Enemies.Striker
 
         public void TriggerAttackAnimation()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.StrikerBladeCharge, transform.position);
             if (animator == null) return;
             animator.ResetTrigger(AttackHash);
             animator.SetTrigger(AttackHash);
@@ -368,6 +370,7 @@ namespace Eco.Enemies.Striker
         {
             if (hasBroadcastAlarm) return;
             hasBroadcastAlarm = true;
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyAlertAlarm, transform.position, 0.9f, 0.85f);
 
             Vector3 targetPos = vision.PlayerTransform != null
                 ? vision.PlayerTransform.position
@@ -386,6 +389,7 @@ namespace Eco.Enemies.Striker
         /// </summary>
         public bool ExecuteFirstPinHit()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.StrikerHeavySlash, transform.position, 0.9f, 1.05f);
             if (!IsPlayerInMeleeArc()) return false;
 
             Health playerHealth = vision.PlayerTransform.GetComponentInParent<Health>();
@@ -417,6 +421,7 @@ namespace Eco.Enemies.Striker
         /// </summary>
         public void ExecuteSecondHeavyHit()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.StrikerHeavySlash, transform.position, 1.0f, 0.92f);
             if (vision.PlayerTransform == null)
             {
                 vision.ResolvePlayer();
@@ -545,6 +550,7 @@ namespace Eco.Enemies.Striker
             if (health == null || health.IsDead) return;
 
             staggerTimer = impactStaggerDuration;
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyStaggerDeath, hitPoint, 0.72f, 1.15f);
             ReleasePinnedPlayer();
             attackState?.InterruptAttack();
             CancelAttackAnimation();
@@ -582,6 +588,7 @@ namespace Eco.Enemies.Striker
 
         private void HandleDied()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyStaggerDeath, transform.position, 1.0f, 0.88f);
             string persistenceId = GetPersistenceId();
             if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(persistenceId))
             {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 using Eco.Player;
 
 namespace Eco.Interaction
@@ -57,6 +58,7 @@ namespace Eco.Interaction
                 combat.EquipShield();
             }
 
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.PickupEquipment);
             Debug.Log($"[EquipmentPickup] Equipped {displayName} ({slot}).");
             gameObject.SetActive(false);
             return true;

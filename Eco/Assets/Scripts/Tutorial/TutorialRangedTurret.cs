@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 using Eco.Enemies.Combat;
 using Eco.Player;
 
@@ -166,6 +167,7 @@ namespace Eco.Tutorial
 
             PulseProjectile proj = Instantiate(projectilePrefab, muzzleWorldPos, Quaternion.LookRotation(dir));
             proj.Launch(dir, transform, projectileDamage, projectileSpeed);
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.WatcherPulseShot, muzzleWorldPos);
         }
     }
 }

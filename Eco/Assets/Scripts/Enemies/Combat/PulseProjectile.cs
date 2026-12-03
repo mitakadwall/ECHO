@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eco.Audio;
 using Eco.Combat;
 
 namespace Eco.Enemies.Combat
@@ -58,6 +59,10 @@ namespace Eco.Enemies.Combat
                 if (damageable != null)
                 {
                     damageable.TakeDamage(damage);
+                }
+                else
+                {
+                    EcoAudioManager.Instance?.Play3D(EcoSoundId.PulseProjectileImpact, hit.point);
                 }
 
                 transform.position = hit.point;

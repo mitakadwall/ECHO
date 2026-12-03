@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Player;
 using Eco.Save;
@@ -117,6 +118,7 @@ namespace Eco.UI
         private void HandlePlayerDied()
         {
             if (isShowing) return;
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.PlayerLowHpDeath);
             ShowDeathScreen();
         }
 

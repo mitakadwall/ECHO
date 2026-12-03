@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Eco.Audio;
 using Eco.MemoryFragments;
 
 namespace Eco.Puzzle
@@ -135,8 +136,10 @@ namespace Eco.Puzzle
                 return;
             }
 
+            Vector3 barrierPos = blockedObject.transform.position;
             Destroy(blockedObject);
             blockedObject = null;
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.DoorHydraulicSlide, barrierPos);
             Debug.Log("[Pavimento2Puzzle] Puzzle de cores + verificação dos fragmentos concluídos! Objeto 'bloqueado' liberado. Acesso ao Pavimento 1 aberto.");
         }
 
@@ -147,6 +150,7 @@ namespace Eco.Puzzle
             if (chosenColor == sequence[currentStep])
             {
                 currentStep++;
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleToneNotes, transform.position, 0.9f, GetCylinderPitch(chosenColor));
                 Debug.Log($"[Pavimento2Puzzle] Cilindro correto ({chosenColor}) [{currentStep}/{sequence.Length}]");
 
                 if (currentStep >= sequence.Length)
@@ -226,6 +230,7 @@ namespace Eco.Puzzle
             SetCylinderVisual(ColorCylinderType.Yellow, solvedColor, solvedEmissionIntensity);
             SetCylinderVisual(ColorCylinderType.Green, solvedColor, solvedEmissionIntensity);
 
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleErrorSolved, transform.position);
             TryOpenBlockedPassage();
         }
 
@@ -239,6 +244,7 @@ namespace Eco.Puzzle
             {
                 ColorCylinderType stepColor = sequence[i];
                 SetCylinderVisual(stepColor, GetBaseColor(stepColor), flashEmissionIntensity);
+                EcoAudioManager.Instance?.Play3D(EcoSoundId.PuzzleToneNotes, transform.position, 0.9f, GetCylinderPitch(stepColor));
                 yield return new WaitForSeconds(flashDuration);
 
                 SetCylinderOff(stepColor);
@@ -266,6 +272,7 @@ namespace Eco.Puzzle
             isResetting = true;
             isDisplayingSequence = false;
             currentStep = 0;
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.FragileGrateLocked, transform.position, 0.9f, 0.85f);
 
             for (int i = 0; i < 2; i++)
             {
@@ -327,6 +334,17 @@ namespace Eco.Puzzle
             block.SetColor(BaseColorId, color);
             block.SetColor(EmissionColorId, intensity > 0f ? color * Mathf.LinearToGammaSpace(intensity) : Color.black);
             puzzleRenderer.SetPropertyBlock(block, matIndex);
+        }
+
+        private float GetCylinderPitch(ColorCylinderType type)
+        {
+            return type switch
+            {
+                ColorCylinderType.Cyan => 1.00f,
+                ColorCylinderType.Yellow => 1.22f,
+                ColorCylinderType.Green => 1.45f,
+                _ => 1.0f
+            };
         }
 
         private Color GetBaseColor(ColorCylinderType type)

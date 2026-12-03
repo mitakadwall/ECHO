@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Eco.Audio;
 
 namespace Eco.Tutorial
 {
@@ -90,6 +91,7 @@ namespace Eco.Tutorial
         {
             // 1. Switch door lock indicator from Red NEXUS to bright cyan/blue
             UnlockDoorIndicatorColor();
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.DoorHydraulicSlide, frontDoor != null ? frontDoor.position : transform.position);
 
             // 2. Launch blue light sweep along the floor + open front door in parallel
             Coroutine doorRoutine = StartCoroutine(OpenDoorRoutine());

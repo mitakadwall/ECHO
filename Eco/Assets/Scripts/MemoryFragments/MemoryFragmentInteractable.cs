@@ -2,6 +2,7 @@ using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Eco.Audio;
 using Eco.Core;
 using Eco.Interaction;
 using Eco.Player;
@@ -130,6 +131,7 @@ namespace Eco.MemoryFragments
 
         private void OnDestroy()
         {
+            EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.MemoryFragmentHum);
             GamePauseManager.ReleasePause(this);
         }
 
@@ -139,6 +141,16 @@ namespace Eco.MemoryFragments
             {
                 UpdateProximityFactor();
                 UpdateIdleTransform(currentProximityFactor);
+
+                if (currentProximityFactor > 0.02f)
+                {
+                    EcoAudioManager.Instance?.StartLoop(this, EcoSoundId.MemoryFragmentHum, transform, Mathf.Lerp(0.2f, 1.0f, currentProximityFactor));
+                    EcoAudioManager.Instance?.UpdateLoop(this, EcoSoundId.MemoryFragmentHum, Mathf.Lerp(0.2f, 1.0f, currentProximityFactor), Mathf.Lerp(0.95f, 1.08f, currentProximityFactor));
+                }
+                else
+                {
+                    EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.MemoryFragmentHum);
+                }
 
                 float pulseSpeed = Mathf.Lerp(2.6f, 4.4f, currentProximityFactor);
                 pulsePhase = (pulsePhase + pulseSpeed * Time.deltaTime) % (Mathf.PI * 2f);
@@ -163,11 +175,13 @@ namespace Eco.MemoryFragments
             }
             else if (isPlaying)
             {
+                EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.MemoryFragmentHum);
                 // Keep a steady, heightened levitation while the memory sequence is playing
                 UpdateIdleTransform(1f);
             }
             else
             {
+                EcoAudioManager.Instance?.StopLoop(this, EcoSoundId.MemoryFragmentHum);
                 // Activated/collected: smoothly settle back to base position and keep light off
                 if (enableFloating)
                 {
@@ -352,7 +366,10 @@ namespace Eco.MemoryFragments
                 foreach (MemoryDialogueLine line in definition.dialogue)
                 {
                     overlay.ShowSubtitle(line.speaker, line.text, line.IsNexus);
-                    yield return WaitSkippableBySpace(line.durationSeconds);
+                    float clipLen = EcoAudioManager.Instance != null ? EcoAudioManager.Instance.PlayVoice(line.IsNexus, line.text) : 0f;
+                    float waitTime = clipLen > 0.1f ? Mathf.Max(line.durationSeconds, clipLen + 0.15f) : line.durationSeconds;
+                    yield return WaitSkippableBySpace(waitTime);
+                    EcoAudioManager.Instance?.StopVoice();
                     overlay.HideSubtitle();
                     if (line.pauseAfterSeconds > 0f)
                     {

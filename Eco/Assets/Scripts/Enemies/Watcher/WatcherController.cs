@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Enemies.Combat;
 using Eco.Enemies.FSM;
@@ -327,6 +328,7 @@ namespace Eco.Enemies.Watcher
 
             PulseProjectile proj = Instantiate(projectilePrefab, spawnPos, Quaternion.LookRotation(aimDir.normalized));
             proj.Launch(aimDir.normalized, transform, projectileDamage, projectileSpeed);
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.WatcherPulseShot, spawnPos);
 
             // Visual kickback on the integrated rifle bone + muzzle flash
             currentRecoil = weaponRecoilAngle;
@@ -339,6 +341,7 @@ namespace Eco.Enemies.Watcher
 
         public void BroadcastAlarmToAllies()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyAlertAlarm, transform.position);
             Vector3 targetPos = vision.PlayerTransform != null
                 ? vision.PlayerTransform.position
                 : vision.LastKnownPlayerPosition;
@@ -373,6 +376,7 @@ namespace Eco.Enemies.Watcher
 
             staggerTimer = impactStaggerDuration;
             attackState?.InterruptBurst();
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyStaggerDeath, hitPoint, 0.7f, 1.25f);
 
             if (stateMachine != null && stateMachine.CurrentState == patrolState)
             {
@@ -409,6 +413,7 @@ namespace Eco.Enemies.Watcher
 
         private void HandleDied()
         {
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.EnemyStaggerDeath, transform.position);
             string persistenceId = GetPersistenceId();
             if (EcoSaveManager.Instance != null && !string.IsNullOrEmpty(persistenceId))
             {

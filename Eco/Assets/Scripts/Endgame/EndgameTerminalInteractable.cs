@@ -4,6 +4,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Eco.Audio;
 using Eco.Combat;
 using Eco.Interaction;
 using Eco.Player;
@@ -425,6 +426,7 @@ namespace Eco.Endgame
             }
 
             // Hard error at 76% — NEXUS goes silent
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.EndgameSyncErrorBlackout);
             terminalUI.SetMode(EndgameScreenMode.SyncError);
             terminalUI.SetGlitchIntensity(0.92f);
             terminalUI.UpdateSyncProgress(
@@ -464,6 +466,7 @@ namespace Eco.Endgame
 
             // --- ETAPA 5: A última imagem (Blackout total: luzes + TODOS os emissivos, exceto o antebraço de ECO) ---
             currentStage = EndgameStage.Stage5BlackoutAndArm;
+            EcoAudioManager.Instance?.SilenceAllForBlackout(1.2f);
             terminalUI.SetMode(EndgameScreenMode.Blackout);
             terminalUI.SetGlitchIntensity(0f);
 
@@ -516,8 +519,10 @@ namespace Eco.Endgame
             }
 
             // Forearm light pulses once... then a second time + uninterpretable numeric sequence
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.CutsceneIntroBoot, 0.45f, 0.92f);
             yield return PulseArmWithCrypticNumbers(armLight, "07-419-00 // 8842.19.??", 1.15f);
             yield return new WaitForSecondsRealtime(0.55f);
+            EcoAudioManager.Instance?.Play2D(EcoSoundId.CutsceneIntroBoot, 0.40f, 0.85f);
             yield return PulseArmWithCrypticNumbers(armLight, "0110-9F-004 // ??-76-000 // ERR", 1.35f);
 
             // Forearm light extinguishes completely
@@ -536,7 +541,10 @@ namespace Eco.Endgame
         private IEnumerator ShowDialogueLine(string speaker, string line, bool isNexus, float duration)
         {
             overlayUI.ShowSubtitle(speaker, line, isNexus);
-            yield return new WaitForSecondsRealtime(duration);
+            float clipLen = EcoAudioManager.Instance != null ? EcoAudioManager.Instance.PlayVoice(isNexus, line) : 0f;
+            float waitTime = clipLen > 0.1f ? Mathf.Max(duration, clipLen + 0.2f) : duration;
+            yield return new WaitForSecondsRealtime(waitTime);
+            EcoAudioManager.Instance?.StopVoice();
             overlayUI.HideSubtitle();
             yield return new WaitForSecondsRealtime(0.35f);
         }

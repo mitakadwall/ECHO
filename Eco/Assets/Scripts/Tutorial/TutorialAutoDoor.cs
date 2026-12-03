@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Eco.Audio;
 using Eco.Player;
 
 namespace Eco.Tutorial
@@ -64,6 +65,7 @@ namespace Eco.Tutorial
             if (isOpeningOrOpen) return;
             isOpeningOrOpen = true;
             UnlockIndicatorColor();
+            EcoAudioManager.Instance?.Play3D(EcoSoundId.DoorHydraulicSlide, doorWorldCenter);
             StartCoroutine(SlideOpenRoutine());
         }
 

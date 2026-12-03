@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Eco.Audio;
 
 namespace Eco.Endgame
 {
@@ -130,6 +131,7 @@ namespace Eco.Endgame
             yield return new WaitForSecondsRealtime(2.4f);
 
             // Fade in "ECOS DA MEMÓRIA / O fim da transmissão."
+            EcoAudioManager.Instance?.SetMusic(EcoMusicState.EndgameCredits, 2.2f);
             yield return FadeCanvasGroup(titleCardGroup, 0f, 1f, 1.4f);
             yield return new WaitForSecondsRealtime(3.2f);
             yield return FadeCanvasGroup(titleCardGroup, 1f, 0f, 1.2f);
